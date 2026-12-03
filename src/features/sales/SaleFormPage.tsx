@@ -318,7 +318,6 @@ function SaleForm({
     'rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm sm:p-5'
 
   const headingClass = 'font-semibold text-[#E9ECF4]'
-  const mutedClass = 'text-slate-400'
 
   return (
     <div className="min-h-screen bg-[#171923] px-4 pb-44 pt-5 text-[#E9ECF4] sm:px-6 sm:pt-7">

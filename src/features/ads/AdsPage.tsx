@@ -23,7 +23,6 @@ import { SyncStatus } from "@/features/sync/SyncStatus";
 import { useSync } from "@/features/sync/useSync";
 import { AdForm } from "./AdForm";
 import { etiquetaPlataforma } from "./plataformas";
-import { Drawer, DrawerContent } from "@/components/ui/drawer";
 
 function Metrica({
   etiqueta,

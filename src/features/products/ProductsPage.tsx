@@ -86,7 +86,6 @@ export function ProductsPage() {
     0,
   );
 
-  const ventasTotales = datos.reduce((total, p) => total + p.ventasTotales, 0);
 
   const valorInventario = datos.reduce(
     (total, p) => total + (p.valorInventario ?? 0),

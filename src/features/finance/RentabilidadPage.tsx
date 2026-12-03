@@ -46,11 +46,16 @@ function Indicador({
   icon: typeof TrendingUp
 }) {
   return (
-    <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2">
-      <Icon className="size-3.5 shrink-0 text-slate-400" />
+    <div className="flex min-w-0 items-center gap-2 rounded-xl border border-white/[0.06] bg-[#171923] px-3 py-2.5">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10">
+        <Icon className="size-4 text-violet-400" />
+      </div>
+
       <div className="min-w-0">
-        <p className="text-[10px] text-slate-400">{etiqueta}</p>
-        <p className="truncate text-xs font-semibold text-slate-700">
+        <p className="text-[10px] font-medium text-slate-500">
+          {etiqueta}
+        </p>
+        <p className="truncate text-sm font-semibold text-[#E9ECF4]">
           {valor}
         </p>
       </div>
@@ -65,12 +70,12 @@ export function RentabilidadPage() {
 
   if (datos === undefined) {
     return (
-      <div className="min-h-full bg-slate-50/70 px-4 py-5 sm:px-6">
-        <div className="mx-auto max-w-5xl space-y-4">
-          <div className="h-10 w-48 animate-pulse rounded-xl bg-slate-200" />
-          <div className="h-12 animate-pulse rounded-xl bg-slate-200" />
-          <div className="h-20 animate-pulse rounded-2xl bg-slate-200" />
-          <div className="h-28 animate-pulse rounded-2xl bg-slate-200" />
+      <div className="min-h-full bg-[#171923] px-4 py-5 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] space-y-4">
+          <div className="h-10 w-48 animate-pulse rounded-xl bg-[#202432]" />
+          <div className="h-12 animate-pulse rounded-xl bg-[#202432]" />
+          <div className="h-36 animate-pulse rounded-2xl bg-[#202432]" />
+          <div className="h-48 animate-pulse rounded-2xl bg-[#202432]" />
         </div>
       </div>
     )
@@ -137,17 +142,17 @@ export function RentabilidadPage() {
     vista === 'producto' ? porProducto.length : porCanal.length
 
   const color = (n: number) =>
-    n < 0 ? 'text-rose-600' : 'text-emerald-600'
+    n < 0 ? 'text-rose-400' : 'text-emerald-400'
 
   const utilidadPositiva = utilidadTotal >= 0
 
   return (
-    <div className="min-h-full bg-slate-50/70 px-4 pb-8 pt-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-full bg-[#171923] px-4 pb-10 pt-5 text-[#E9ECF4] sm:px-6 sm:pt-7 lg:px-8">
+      <div className="mx-auto max-w-[1600px]">
         {/* Navegación */}
         <Link
           to="/finanzas"
-          className="mb-5 inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-violet-600"
+          className="mb-5 inline-flex items-center gap-1 text-sm font-medium text-slate-400 transition hover:text-violet-400"
         >
           <ChevronLeft className="size-4" />
           Finanzas
@@ -155,16 +160,16 @@ export function RentabilidadPage() {
 
         {/* Encabezado */}
         <div className="mb-6 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-violet-400/10 bg-violet-500/10 text-violet-400">
               <ChartNoAxesCombined className="size-6" />
             </div>
 
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold tracking-tight text-[#E9ECF4]">
                 Rentabilidad
               </h1>
-              <p className="mt-0.5 text-sm text-slate-500">
+              <p className="mt-0.5 text-sm text-slate-400">
                 Descubre qué productos y canales generan más utilidad.
               </p>
             </div>
@@ -174,19 +179,19 @@ export function RentabilidadPage() {
         </div>
 
         {/* Periodo */}
-        <div className="mb-5">
+        <div className="mb-5 rounded-2xl border border-white/[0.08] bg-[#202432] p-3 sm:p-4">
           <NavegadorMes periodo={periodo} onChange={setPeriodo} />
         </div>
 
         {/* Selector de vista */}
-        <div className="mb-5 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm shadow-slate-200/30">
+        <div className="mb-5 grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.08] bg-[#202432] p-1.5">
           <Button
             type="button"
             variant={vista === 'producto' ? 'default' : 'ghost'}
             className={`h-11 rounded-xl transition ${
               vista === 'producto'
-                ? 'bg-[#172554] text-white shadow-sm hover:bg-[#263b78]'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+                ? 'bg-gradient-to-r from-[#172554] via-[#202f69] to-[#6336a9] text-white shadow-sm hover:opacity-90'
+                : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
             }`}
             onClick={() => setVista('producto')}
           >
@@ -199,8 +204,8 @@ export function RentabilidadPage() {
             variant={vista === 'canal' ? 'default' : 'ghost'}
             className={`h-11 rounded-xl transition ${
               vista === 'canal'
-                ? 'bg-[#172554] text-white shadow-sm hover:bg-[#263b78]'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+                ? 'bg-gradient-to-r from-[#172554] via-[#202f69] to-[#6336a9] text-white shadow-sm hover:opacity-90'
+                : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
             }`}
             onClick={() => setVista('canal')}
           >
@@ -210,9 +215,10 @@ export function RentabilidadPage() {
         </div>
 
         {/* Resumen */}
-        <section className="relative mb-5 overflow-hidden rounded-3xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] p-5 text-white shadow-lg shadow-indigo-950/10 sm:p-6">
+        <section className="relative mb-5 overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] p-5 text-white shadow-lg shadow-indigo-950/20 sm:p-6">
           <div className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-4 -top-8 size-40 rounded-full border border-white/10" />
+
           <div className="relative">
             <div className="flex items-center gap-2">
               <div className="flex size-8 items-center justify-center rounded-lg bg-white/10">
@@ -252,7 +258,7 @@ export function RentabilidadPage() {
                 {utilidadPositiva ? 'Utilidad positiva' : 'Resultado negativo'}
               </span>
 
-              <span className="text-xs text-white/55">
+              <span className="text-xs text-white/60">
                 {elementos} {vista === 'producto' ? 'productos' : 'canales'}
               </span>
             </div>
@@ -261,9 +267,9 @@ export function RentabilidadPage() {
 
         {/* Listado */}
         <section>
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-[#E9ECF4]">
                 {vista === 'producto'
                   ? 'Rentabilidad por producto'
                   : 'Rentabilidad por canal'}
@@ -273,22 +279,22 @@ export function RentabilidadPage() {
               </p>
             </div>
 
-            <span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
+            <span className="shrink-0 rounded-full border border-violet-400/10 bg-violet-500/10 px-2.5 py-1 text-xs font-semibold text-violet-300">
               {elementos} registros
             </span>
           </div>
 
           {ventasMes.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
-              <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400">
+            <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#202432] px-5 py-12 text-center">
+              <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
                 <ShoppingBag className="size-6" />
               </div>
 
-              <h3 className="mt-3 text-sm font-bold text-slate-800">
+              <h3 className="mt-3 text-sm font-bold text-[#E9ECF4]">
                 Sin ventas en este mes
               </h3>
 
-              <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+              <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-slate-400">
                 Cuando registres ventas, podrás consultar aquí la rentabilidad
                 de tus productos y canales.
               </p>
@@ -303,19 +309,19 @@ export function RentabilidadPage() {
                   return (
                     <article
                       key={p.product_id}
-                      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/30 transition hover:border-violet-200 sm:p-5"
+                      className="rounded-2xl border border-white/[0.08] bg-[#202432] p-4 transition hover:border-violet-400/30 sm:p-5"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/10 bg-violet-500/10 text-violet-400">
                             <Package className="size-5" />
                           </div>
 
                           <div className="min-w-0">
-                            <h3 className="truncate text-sm font-bold text-slate-900">
+                            <h3 className="truncate text-sm font-bold text-[#E9ECF4]">
                               {nombre}
                             </h3>
-                            <p className="mt-1 text-xs text-slate-500">
+                            <p className="mt-1 text-xs text-slate-400">
                               {p.piezas} {p.piezas === 1 ? 'pieza' : 'piezas'}
                               {' · '}
                               ventas {formatMXN(p.ingreso)}
@@ -325,7 +331,7 @@ export function RentabilidadPage() {
 
                         <div className="shrink-0 text-right">
                           {p.utilidad === null ? (
-                            <p className="text-sm font-medium text-slate-400">
+                            <p className="text-sm font-medium text-slate-500">
                               Sin costo
                             </p>
                           ) : (
@@ -333,7 +339,7 @@ export function RentabilidadPage() {
                               <p className={`text-base font-bold tabular-nums ${color(p.utilidad)}`}>
                                 {formatMXN(p.utilidad)}
                               </p>
-                              <p className="mt-0.5 text-[11px] text-slate-400">
+                              <p className="mt-0.5 text-[11px] text-slate-500">
                                 Utilidad
                               </p>
                             </>
@@ -364,9 +370,9 @@ export function RentabilidadPage() {
                       )}
 
                       {p.lineasSinCosto > 0 && p.utilidad !== null && (
-                        <div className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-2.5">
-                          <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
-                          <p className="text-xs leading-relaxed text-amber-800">
+                        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-400/10 bg-amber-400/[0.06] p-3">
+                          <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-amber-400" />
+                          <p className="text-xs leading-relaxed text-amber-200/80">
                             {p.lineasSinCosto}{' '}
                             {p.lineasSinCosto === 1
                               ? 'línea sin costo no cuenta'
@@ -380,8 +386,8 @@ export function RentabilidadPage() {
                 })}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center">
-                <p className="text-sm text-slate-500">
+              <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#202432] px-5 py-10 text-center">
+                <p className="text-sm text-slate-400">
                   No hay productos para mostrar en este periodo.
                 </p>
               </div>
@@ -394,19 +400,19 @@ export function RentabilidadPage() {
                 return (
                   <article
                     key={c.channel_id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/30 transition hover:border-violet-200 sm:p-5"
+                    className="rounded-2xl border border-white/[0.08] bg-[#202432] p-4 transition hover:border-violet-400/30 sm:p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/10 bg-violet-500/10 text-violet-400">
                           <Store className="size-5" />
                         </div>
 
                         <div className="min-w-0">
-                          <h3 className="truncate text-sm font-bold text-slate-900">
+                          <h3 className="truncate text-sm font-bold text-[#E9ECF4]">
                             {nombre}
                           </h3>
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-slate-400">
                             {c.pedidos}{' '}
                             {c.pedidos === 1 ? 'pedido' : 'pedidos'}
                             {' · '}
@@ -417,7 +423,7 @@ export function RentabilidadPage() {
 
                       <div className="shrink-0 text-right">
                         {c.utilidad === null ? (
-                          <p className="text-sm font-medium text-slate-400">
+                          <p className="text-sm font-medium text-slate-500">
                             Sin costo
                           </p>
                         ) : (
@@ -425,7 +431,7 @@ export function RentabilidadPage() {
                             <p className={`text-base font-bold tabular-nums ${color(c.utilidad)}`}>
                               {formatMXN(c.utilidad)}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-slate-400">
+                            <p className="mt-0.5 text-[11px] text-slate-500">
                               Utilidad
                             </p>
                           </>
@@ -448,9 +454,9 @@ export function RentabilidadPage() {
                     )}
 
                     {c.pedidosSinCosto > 0 && c.utilidad !== null && (
-                      <div className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-2.5">
-                        <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
-                        <p className="text-xs leading-relaxed text-amber-800">
+                      <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-400/10 bg-amber-400/[0.06] p-3">
+                        <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-amber-400" />
+                        <p className="text-xs leading-relaxed text-amber-200/80">
                           {c.pedidosSinCosto}{' '}
                           {c.pedidosSinCosto === 1
                             ? 'pedido con costo incompleto no cuenta'
@@ -464,8 +470,8 @@ export function RentabilidadPage() {
               })}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center">
-              <p className="text-sm text-slate-500">
+            <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#202432] px-5 py-10 text-center">
+              <p className="text-sm text-slate-400">
                 No hay canales para mostrar en este periodo.
               </p>
             </div>
@@ -473,10 +479,10 @@ export function RentabilidadPage() {
         </section>
 
         {/* Explicación */}
-        <div className="mt-6 flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white/70 p-3">
-          <AlertCircle className="mt-0.5 size-4 shrink-0 text-slate-400" />
+        <div className="mt-6 flex items-start gap-2 rounded-xl border border-white/[0.08] bg-[#202432] p-3">
+          <AlertCircle className="mt-0.5 size-4 shrink-0 text-slate-500" />
 
-          <p className="text-xs leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-slate-400">
             {vista === 'producto'
               ? 'Cada producto recibe una parte del envío y de los impuestos del pedido, en proporción a su ingreso.'
               : 'Por canal se cuentan pedidos completos: los que tienen costo incompleto no entran a la utilidad.'}

@@ -12,7 +12,7 @@ export function InventarioTabs() {
   return (
     <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-100 bg-slate-100/80 p-1.5">
       <Link
-        to="/inventario"
+        to="/inventario" 
         aria-current={!comprasActivas ? 'page' : undefined}
         className={`${base} ${
           !comprasActivas

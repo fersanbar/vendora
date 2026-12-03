@@ -1,5 +1,5 @@
 
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import {
   AlertCircle,
   Boxes,
@@ -17,10 +17,10 @@ import {
 
 import { Button } from '@/components/ui/button'
 import {
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-} from '@/components/ui/drawer'
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Campo } from '@/components/Campo'
 
 import type {
@@ -66,7 +66,7 @@ interface Props {
 function Linea({
   etiqueta,
   valor,
-  clase = 'text-slate-500',
+  clase = 'text-slate-400',
 }: {
   etiqueta: string
   valor: string
@@ -89,18 +89,21 @@ function Seccion({
   titulo: string
   descripcion?: string
   icon: typeof Wallet
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+        <div className="flex size-8 items-center justify-center rounded-lg border border-violet-400/10 bg-violet-500/10 text-violet-400">
           <Icon className="size-4" />
         </div>
+
         <div>
-          <h3 className="text-sm font-bold text-slate-800">{titulo}</h3>
+          <h3 className="text-sm font-bold text-[#E9ECF4]">
+            {titulo}
+          </h3>
           {descripcion && (
-            <p className="text-xs text-slate-400">{descripcion}</p>
+            <p className="text-xs text-slate-500">{descripcion}</p>
           )}
         </div>
       </div>
@@ -111,7 +114,7 @@ function Seccion({
 }
 
 const inputClass =
-  'h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100'
+  'h-11 w-full rounded-xl border border-white/[0.1] bg-[#171923] px-3 text-sm text-[#E9ECF4] outline-none transition focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/10'
 
 export function ListingForm({
   productId,
@@ -328,38 +331,38 @@ export function ListingForm({
 
   const colorNeto =
     calculo && calculo.neto < 0
-      ? 'text-rose-600'
-      : 'text-emerald-600'
+      ? 'text-rose-400'
+      : 'text-emerald-400'
 
   const colorUtilidad =
     resultado && resultado.utilidad < 0
-      ? 'text-rose-600'
-      : 'text-emerald-600'
+      ? 'text-rose-400'
+      : 'text-emerald-400'
 
   return (
-    <div className="max-h-[85dvh] overflow-y-auto bg-slate-50/70">
+    <div className="bg-[#202432] text-[#E9ECF4]">
       {/* Encabezado */}
-      <DrawerHeader className="border-b border-slate-100 bg-white px-5 pb-5 pt-6 text-left">
+      <DialogHeader className="border-b border-white/[0.08] px-5 pb-5 pt-6 text-left">
         <div className="mb-2 flex items-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-md shadow-indigo-950/10">
+          <div className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-md shadow-violet-950/20">
             <Megaphone className="size-5" />
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-600">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-400">
               VENDORA
             </p>
-            <DrawerTitle className="text-lg font-bold tracking-tight text-slate-900">
+            <DialogTitle className="text-lg font-bold tracking-tight text-[#E9ECF4]">
               {listing ? 'Editar publicación' : 'Publicar producto'}
-            </DrawerTitle>
+            </DialogTitle>
           </div>
         </div>
 
-        <DrawerDescription className="text-xs leading-relaxed text-slate-500">
+        <DialogDescription className="text-xs leading-relaxed text-slate-400">
           Configura las tarifas del canal para calcular cuánto recibes y
           cuánto ganas por cada venta. VENDORA no asume tarifas.
-        </DrawerDescription>
-      </DrawerHeader>
+        </DialogDescription>
+      </DialogHeader>
 
       <form onSubmit={guardar} className="space-y-6 px-5 pb-7 pt-5">
         {/* Canal */}
@@ -369,7 +372,7 @@ export function ListingForm({
           icon={ShoppingBag}
         >
           {listing ? (
-            <div className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700">
+            <div className="flex h-11 items-center gap-2 rounded-xl border border-white/[0.08] bg-[#171923] px-3 text-sm font-medium text-slate-200">
               <StoreIcon />
               {canalNombre ?? 'Canal'}
             </div>
@@ -383,7 +386,7 @@ export function ListingForm({
               className={inputClass}
             >
               {opciones.map((c) => (
-                <option key={c.id} value={c.id}>
+                <option key={c.id} value={c.id} className="bg-[#202432] text-[#E9ECF4]">
                   {c.nombre}
                 </option>
               ))}
@@ -462,11 +465,11 @@ export function ListingForm({
           icon={Receipt}
         >
           {tiposImpuesto.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-white p-4">
-              <p className="text-sm text-slate-500">
+            <div className="rounded-xl border border-dashed border-white/[0.12] bg-[#171923]/60 p-4">
+              <p className="text-sm text-slate-300">
                 Aún no tienes impuestos configurados.
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-500">
                 Puedes crearlos en Más → Impuestos.
               </p>
             </div>
@@ -479,18 +482,18 @@ export function ListingForm({
                 return (
                   <div
                     key={t.id}
-                    className={`rounded-xl border bg-white p-3 transition ${
+                    className={`rounded-xl border p-3 transition ${
                       e.on
-                        ? 'border-violet-200 shadow-sm shadow-violet-100/50'
-                        : 'border-slate-200'
+                        ? 'border-violet-400/30 bg-violet-500/[0.06]'
+                        : 'border-white/[0.08] bg-[#171923]/60'
                     }`}
                   >
                     <label className="flex cursor-pointer items-center justify-between gap-3">
                       <div>
-                        <p className="text-sm font-semibold text-slate-800">
+                        <p className="text-sm font-semibold text-[#E9ECF4]">
                           {t.nombre}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-400">
+                        <p className="mt-0.5 text-xs text-slate-500">
                           {e.on ? 'Impuesto aplicado' : 'No aplicado'}
                         </p>
                       </div>
@@ -501,12 +504,12 @@ export function ListingForm({
                         onChange={(ev: ChangeEvent<HTMLInputElement>) =>
                           cambiarImp(t.id, { on: ev.target.checked })
                         }
-                        className="size-5 accent-violet-600"
+                        className="size-5 accent-violet-500"
                       />
                     </label>
 
                     {e.on && (
-                      <div className="mt-3 border-t border-slate-100 pt-3">
+                      <div className="mt-3 border-t border-white/[0.08] pt-3">
                         <Campo
                           id={`tasa-${t.id}`}
                           label="Tasa (%)"
@@ -526,9 +529,9 @@ export function ListingForm({
           )}
 
           {tiposImpuesto.length > 0 && (
-            <div className="flex items-start gap-2 rounded-xl bg-blue-50 p-3">
-              <Info className="mt-0.5 size-4 shrink-0 text-blue-600" />
-              <p className="text-xs leading-relaxed text-blue-800">
+            <div className="flex items-start gap-2 rounded-xl border border-blue-400/10 bg-blue-500/[0.07] p-3">
+              <Info className="mt-0.5 size-4 shrink-0 text-blue-400" />
+              <p className="text-xs leading-relaxed text-blue-200">
                 Con el IVA marcado, los impuestos se calculan sobre el precio
                 ÷ {(1 + ivaGeneral / 100).toFixed(2)}. Sin IVA marcado, sobre
                 el precio completo.
@@ -538,16 +541,16 @@ export function ListingForm({
         </Seccion>
 
         {/* Desglose */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3.5">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+        <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#171923]/70">
+          <div className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3.5">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-400">
               <Calculator className="size-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-800">
+              <h3 className="text-sm font-bold text-[#E9ECF4]">
                 Simulador de rentabilidad
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Desglose estimado por cada venta
               </p>
             </div>
@@ -559,7 +562,7 @@ export function ListingForm({
                 <Linea
                   etiqueta="Precio de venta"
                   valor={formatMXN(precioN)}
-                  clase="font-semibold text-slate-800"
+                  clase="font-semibold text-[#E9ECF4]"
                 />
 
                 <Linea
@@ -585,7 +588,7 @@ export function ListingForm({
                         : 'Base de impuestos (precio completo)'
                     }
                     valor={formatMXN(calculo.baseImpuestos)}
-                    clase="text-xs text-slate-400"
+                    clase="text-xs text-slate-500"
                   />
                 )}
 
@@ -597,18 +600,18 @@ export function ListingForm({
                   />
                 ))}
 
-                <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-3">
+                <div className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3">
                   <Linea
                     etiqueta="Neto por venta"
                     valor={formatMXN(calculo.neto)}
                     clase={`text-base font-bold ${colorNeto}`}
                   />
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     Después de comisión, cargos, envío e impuestos.
                   </p>
                 </div>
 
-                <div className="border-t border-slate-100 pt-3">
+                <div className="border-t border-white/[0.08] pt-3">
                   {costo.valor !== null && resultado ? (
                     <div className="space-y-3">
                       <Linea
@@ -620,8 +623,8 @@ export function ListingForm({
                         valor={`−${formatMXN(costo.valor)}`}
                       />
 
-                      <div className="rounded-xl bg-slate-50 p-3">
-                        <p className="text-xs font-medium text-slate-500">
+                      <div className="rounded-xl border border-white/[0.06] bg-[#202432] p-3">
+                        <p className="text-xs font-medium text-slate-400">
                           Utilidad estimada por venta
                         </p>
                         <p
@@ -631,27 +634,27 @@ export function ListingForm({
                         </p>
 
                         <div className="mt-3 grid grid-cols-2 gap-2">
-                          <div className="rounded-lg bg-white p-2.5">
-                            <p className="text-[10px] text-slate-400">
+                          <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-2.5">
+                            <p className="text-[10px] text-slate-500">
                               Margen
                             </p>
-                            <p className="mt-0.5 text-sm font-bold text-slate-800">
+                            <p className="mt-0.5 text-sm font-bold text-[#E9ECF4]">
                               {resultado.margenPct === null
                                 ? '—'
                                 : `${resultado.margenPct}%`}
                             </p>
                           </div>
 
-                          <div className="rounded-lg bg-white p-2.5">
-                            <p className="text-[10px] text-slate-400">
+                          <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-2.5">
+                            <p className="text-[10px] text-slate-500">
                               ROI
                             </p>
                             <p
                               className={`mt-0.5 text-sm font-bold ${
                                 resultado.roiPct !== null &&
                                 resultado.roiPct < 0
-                                  ? 'text-rose-600'
-                                  : 'text-slate-800'
+                                  ? 'text-rose-400'
+                                  : 'text-[#E9ECF4]'
                               }`}
                             >
                               {resultado.roiPct === null
@@ -663,16 +666,16 @@ export function ListingForm({
                       </div>
 
                       {costo.origen === 'referencia' && (
-                        <p className="text-xs leading-relaxed text-amber-700">
+                        <p className="text-xs leading-relaxed text-amber-300">
                           Cálculo estimado: se reemplazará por el costo real
                           cuando registres compras.
                         </p>
                       )}
                     </div>
                   ) : (
-                    <div className="flex items-start gap-2 rounded-xl bg-amber-50 p-3">
-                      <Info className="mt-0.5 size-4 shrink-0 text-amber-600" />
-                      <p className="text-xs leading-relaxed text-amber-800">
+                    <div className="flex items-start gap-2 rounded-xl border border-amber-400/10 bg-amber-500/[0.07] p-3">
+                      <Info className="mt-0.5 size-4 shrink-0 text-amber-400" />
+                      <p className="text-xs leading-relaxed text-amber-200">
                         Captura un costo de referencia para ver utilidad,
                         margen y ROI sin comprar el producto.
                       </p>
@@ -681,7 +684,7 @@ export function ListingForm({
                 </div>
               </>
             ) : (
-              <p className="py-3 text-center text-sm text-slate-400">
+              <p className="py-3 text-center text-sm text-slate-500">
                 Revisa los números para ver el desglose.
               </p>
             )}
@@ -703,9 +706,9 @@ export function ListingForm({
             inputMode="decimal"
           />
 
-          <div className="flex items-start gap-2 rounded-xl bg-slate-100 p-3">
-            <Info className="mt-0.5 size-4 shrink-0 text-slate-500" />
-            <p className="text-xs leading-relaxed text-slate-600">
+          <div className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+            <Info className="mt-0.5 size-4 shrink-0 text-slate-400" />
+            <p className="text-xs leading-relaxed text-slate-400">
               Se utiliza mientras no tengas compras registradas. Cuando
               existan compras, VENDORA utilizará el costo promedio real.
               {costoCompras !== null &&
@@ -715,15 +718,15 @@ export function ListingForm({
         </Seccion>
 
         {/* Liberación */}
-        <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+        <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#171923]/60 p-3">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
             <Clock3 className="size-4" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-800">
+            <p className="text-sm font-semibold text-[#E9ECF4]">
               Liberación del dinero
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+            <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
               Los días que tarda el canal en liberar el dinero se utilizan
               para estimar cuándo estará disponible tu ingreso.
             </p>
@@ -734,7 +737,7 @@ export function ListingForm({
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+            className="flex items-start gap-2 rounded-xl border border-rose-400/15 bg-rose-500/[0.08] p-3 text-sm text-rose-300"
           >
             <AlertCircle className="mt-0.5 size-4 shrink-0" />
             {error}
@@ -742,11 +745,11 @@ export function ListingForm({
         )}
 
         {/* Acciones */}
-        <div className="space-y-3 border-t border-slate-200 pt-4">
+        <div className="space-y-3 border-t border-white/[0.08] pt-4">
           <Button
             type="submit"
             disabled={guardando || eliminando}
-            className="h-12 w-full rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] font-semibold text-white shadow-md shadow-indigo-950/10 transition hover:brightness-110"
+            className="h-12 w-full rounded-xl bg-gradient-to-r from-[#172554] via-[#202f69] to-[#6336a9] font-semibold text-white shadow-lg shadow-violet-950/20 transition hover:brightness-110 disabled:opacity-50"
           >
             {guardando ? (
               <>
@@ -768,7 +771,7 @@ export function ListingForm({
                   type="button"
                   variant="outline"
                   disabled={eliminando}
-                  className="h-11 flex-1 rounded-xl border-slate-200"
+                  className="h-11 flex-1 rounded-xl border-white/[0.1] bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
                   onClick={() => setConfirmando(false)}
                 >
                   Cancelar
@@ -794,7 +797,7 @@ export function ListingForm({
                 type="button"
                 variant="ghost"
                 disabled={guardando}
-                className="h-11 w-full rounded-xl text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="h-11 w-full rounded-xl text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
                 onClick={() => setConfirmando(true)}
               >
                 <Trash2 className="mr-2 size-4" />

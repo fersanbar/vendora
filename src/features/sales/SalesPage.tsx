@@ -10,9 +10,11 @@ import {
   Package,
   Plus,
   Receipt,
-  ShoppingBag,
   Wallet,
+  TrendingUp,
+  Trophy,
 } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
 import { NavegadorMes } from '@/components/NavegadorMes'
 import { formatearFecha, hoyLocal, periodoActual } from '@/lib/dates'
@@ -21,6 +23,50 @@ import { SyncStatus } from '@/features/sync/SyncStatus'
 import { useSync } from '@/features/sync/useSync'
 import { agruparLineas } from './pedidos'
 import { markSaleReleased } from './sales.repo'
+
+function Tarjeta({
+  etiqueta,
+  valor,
+  nota,
+  icono: Icono,
+  color = 'violet',
+}: {
+  etiqueta: string
+  valor: string
+  nota: string
+  icono: typeof Wallet
+  color?: 'violet' | 'blue' | 'emerald' | 'amber'
+}) {
+  const colores = {
+    violet: 'bg-violet-500/10 text-violet-400 group-hover:bg-violet-500/20',
+    blue: 'bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20',
+    emerald:
+      'bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20',
+    amber: 'bg-amber-500/10 text-amber-400 group-hover:bg-amber-500/20',
+  }
+
+  return (
+    <div className="group min-w-0 rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/30 sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium text-slate-400 sm:text-sm">
+          {etiqueta}
+        </p>
+
+        <div
+          className={`flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors ${colores[color]}`}
+        >
+          <Icono className="size-[18px]" />
+        </div>
+      </div>
+
+      <p className="mt-4 break-words text-xl font-bold tracking-tight text-[#E9ECF4] sm:text-2xl">
+        {valor}
+      </p>
+
+      <p className="mt-1 text-xs text-slate-500">{nota}</p>
+    </div>
+  )
+}
 
 export function SalesPage() {
   const { db, syncNow } = useSync()
@@ -50,12 +96,18 @@ export function SalesPage() {
 
   if (datos === undefined) {
     return (
-      <div className="min-h-screen bg-slate-50/70 p-4">
-        <div className="mx-auto max-w-3xl space-y-4">
-          <div className="h-10 w-40 animate-pulse rounded-lg bg-slate-200" />
-          <div className="h-36 animate-pulse rounded-2xl bg-slate-200" />
-          <div className="h-24 animate-pulse rounded-2xl bg-slate-200" />
-          <div className="h-24 animate-pulse rounded-2xl bg-slate-200" />
+      <div className="min-h-screen bg-[#171923] px-4 pb-10 pt-5 text-[#E9ECF4] sm:px-6 sm:pt-7 lg:px-8">
+        <div className="mx-auto max-w-[1600px] space-y-5">
+          <div className="h-10 w-40 animate-pulse rounded-lg bg-white/[0.06]" />
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-32 animate-pulse rounded-2xl border border-white/[0.08] bg-[#202432]"
+              />
+            ))}
+          </div>
+          <div className="h-24 rounded-2xl bg-[#202432] animate-pulse" />
         </div>
       </div>
     )
@@ -90,6 +142,33 @@ export function SalesPage() {
   const utilidadMes = sumar(delMes.map((x) => x.c.utilidad ?? 0))
   const sinCosto = delMes.filter((x) => x.c.utilidad === null).length
 
+  const unidadesMes = delMes.reduce(
+    (total, x) => total + x.c.piezas,
+    0,
+  )
+
+  const promedioVenta =
+    delMes.length > 0 ? ingresosMes / delMes.length : 0
+
+  const productosVendidos = new Map<string, number>()
+
+  for (const venta of delMes) {
+    for (const linea of venta.lineas) {
+      productosVendidos.set(
+        linea.product_id,
+        (productosVendidos.get(linea.product_id) ?? 0) + linea.cantidad,
+      )
+    }
+  }
+
+  const productoMasVendido = [...productosVendidos.entries()].sort(
+    (a, b) => b[1] - a[1],
+  )[0]
+
+  const nombreProductoMasVendido = productoMasVendido
+    ? (productos.get(productoMasVendido[0]) ?? 'Producto')
+    : '—'
+
   const pendiente = sumar(
     calculos
       .filter((x) => x.venta.estado_cobro === 'pendiente')
@@ -117,144 +196,165 @@ export function SalesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/70 px-4 pb-28 pt-4">
-      <div className="mx-auto max-w-3xl">
+    <div className="min-h-full bg-[#171923] px-4 pb-28 pt-5 text-[#E9ECF4] sm:px-6 sm:pb-10 sm:pt-7 lg:px-8">
+      <div className="mx-auto max-w-[1600px]">
         {/* Encabezado */}
-        <div className="mb-6">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-sm">
-                  <ShoppingBag size={20} />
-                </div>
-                <span className="text-xs font-bold tracking-[0.18em] text-slate-500">
-                  VENDORA
-                </span>
-              </div>
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Ventas
+            </h1>
 
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                Ventas
-              </h1>
+            <p className="mt-1 text-sm text-slate-400">
+              Controla tus pedidos, ingresos y cobros.
+            </p>
+          </div>
 
-              <p className="mt-1 text-sm text-slate-500">
-                Controla tus pedidos, ingresos y cobros.
-              </p>
-            </div>
-
+          <div className="rounded-xl border border-white/[0.08] bg-[#202432] p-2">
             <SyncStatus />
           </div>
-        </div>
+        </header>
 
-        {/* Resumen principal */}
-        <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] p-5 text-white shadow-lg shadow-indigo-950/10">
-          <div className="flex items-center gap-2 text-sm font-medium text-white/70">
-            <Wallet size={17} />
-            Ingresos del mes
+        {/* Indicadores principales */}
+        <section className="mt-8">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <Tarjeta
+              etiqueta="Total de ventas"
+              valor={formatMXN(ingresosMes)}
+              nota={`${delMes.length} ${delMes.length === 1 ? 'pedido registrado' : 'pedidos registrados'}`}
+              icono={Wallet}
+              color="violet"
+            />
+
+            <Tarjeta
+              etiqueta="Unidades vendidas"
+              valor={unidadesMes.toLocaleString('es-MX')}
+              nota="Piezas vendidas en el periodo"
+              icono={Package}
+              color="blue"
+            />
+
+            <Tarjeta
+              etiqueta="Precio promedio de venta"
+              valor={formatMXN(promedioVenta)}
+              nota="Ingreso promedio por pedido"
+              icono={TrendingUp}
+              color="emerald"
+            />
+
+            <Tarjeta
+              etiqueta="Producto más vendido"
+              valor={nombreProductoMasVendido}
+              nota={
+                productoMasVendido
+                  ? `${productoMasVendido[1].toLocaleString('es-MX')} unidades vendidas`
+                  : 'Sin productos vendidos'
+              }
+              icono={Trophy}
+              color="amber"
+            />
           </div>
+        </section>
 
-          <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums">
-            {formatMXN(ingresosMes)}
-          </p>
+        {/* Resumen financiero */}
+        <section className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm transition-colors hover:border-emerald-400/20 sm:p-5">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-slate-400">
+                Utilidad del periodo
+              </p>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
-            <div>
-              <p className="text-xs text-white/60">Utilidad del mes</p>
               <p
-                className={`mt-1 text-lg font-bold tabular-nums ${
-                  utilidadMes < 0 ? 'text-rose-200' : 'text-emerald-300'
+                className={`mt-1 break-words text-2xl font-bold tracking-tight tabular-nums ${
+                  utilidadMes < 0 ? 'text-rose-400' : 'text-emerald-400'
                 }`}
               >
                 {formatMXN(utilidadMes)}
               </p>
+
               {sinCosto > 0 && (
-                <p className="mt-1 text-[11px] text-white/60">
+                <p className="mt-1 text-xs text-slate-500">
                   {sinCosto} {sinCosto === 1 ? 'venta' : 'ventas'} sin costo
                   completo
                 </p>
               )}
             </div>
 
-            <div className="border-l border-white/15 pl-4">
-              <p className="text-xs text-white/60">Pedidos del mes</p>
-              <p className="mt-1 text-lg font-bold tabular-nums">
-                {delMes.length}
-              </p>
-              <p className="mt-1 text-[11px] text-white/60">
-                {delMes.reduce((total, x) => total + x.c.piezas, 0)} piezas
-                vendidas
-              </p>
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+              <TrendingUp className="size-5" />
             </div>
           </div>
-        </section>
 
-        {/* Pendiente de liberar */}
-        <section className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-              <Clock3 size={20} />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-amber-800">
+          <div className="flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-amber-400/15 bg-amber-500/[0.06] p-4 shadow-sm transition-colors hover:border-amber-400/25 sm:p-5">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-amber-300">
                 Pendiente de liberar
               </p>
-              <p className="mt-0.5 text-xl font-bold tabular-nums text-amber-950">
+
+              <p className="mt-1 break-words text-2xl font-bold tabular-nums text-[#E9ECF4]">
                 {formatMXN(pendiente)}
               </p>
-              <p className="mt-0.5 text-[11px] text-amber-700">
+
+              <p className="mt-1 text-xs text-slate-400">
                 {ventasPendientes}{' '}
-                {ventasPendientes === 1 ? 'pedido pendiente' : 'pedidos pendientes'} ·
-                todas las fechas
+                {ventasPendientes === 1
+                  ? 'pedido pendiente'
+                  : 'pedidos pendientes'}{' '}
+                · todas las fechas
               </p>
+            </div>
+
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+              <Clock3 className="size-5" />
             </div>
           </div>
         </section>
 
-        {/* Navegador de periodo */}
-        <div className="mb-4 mt-7">
+        {/* Historial */}
+        <section className="mb-4 mt-9">
           <div className="mb-3 flex items-center gap-2">
-            <CalendarDays size={17} className="text-violet-700" />
-            <h2 className="text-sm font-bold text-slate-900">
+            <CalendarDays className="size-[17px] text-violet-400" />
+            <h2 className="text-base font-semibold text-white">
               Historial de ventas
             </h2>
           </div>
 
           <NavegadorMes periodo={periodo} onChange={setPeriodo} />
-        </div>
+        </section>
 
         {/* Error */}
         {error && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700"
+            className="mb-4 flex items-center gap-2 rounded-xl border border-rose-400/15 bg-rose-500/[0.08] px-3.5 py-3 text-sm text-rose-300"
           >
-            <AlertCircle size={17} />
+            <AlertCircle className="size-[17px] shrink-0" />
             {error}
           </div>
         )}
 
-        {/* Lista */}
+        {/* Lista de ventas */}
         <div className="space-y-3">
           {delMes.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-700">
-                <Receipt size={25} />
+            <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#202432] px-5 py-10 text-center shadow-sm">
+              <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
+                <Receipt className="size-6" />
               </div>
 
-              <h3 className="mt-4 font-bold text-slate-900">
+              <h3 className="mt-4 font-semibold text-white">
                 Sin ventas en este periodo
               </h3>
 
-              <p className="mx-auto mt-1 max-w-xs text-sm text-slate-500">
+              <p className="mx-auto mt-1 max-w-xs text-sm text-slate-400">
                 Cuando registres una venta, aparecerá aquí con su desglose
                 financiero.
               </p>
 
               <Button
-                className="mt-5 rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9]"
+                className="mt-5 h-11 rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] px-5 font-semibold text-white shadow-sm transition-all hover:brightness-110"
                 onClick={() => navigate('/ventas/nueva')}
               >
-                <Plus size={17} className="mr-2" />
+                <Plus className="mr-2 size-4" />
                 Registrar una venta
               </Button>
             </div>
@@ -292,31 +392,31 @@ export function SalesPage() {
             return (
               <article
                 key={v.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-slate-300 hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202432] shadow-sm transition-all duration-200 hover:border-violet-400/20"
               >
-                <div className="flex items-center gap-3 p-3.5">
+                <div className="flex items-center gap-3 p-4 sm:p-5">
                   <Link
                     to={`/ventas/${v.id}`}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition hover:bg-violet-50 hover:text-violet-700"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/10 bg-violet-500/10 text-violet-400 transition-colors hover:bg-violet-500/20"
                     aria-label={`Ver venta ${titulo}`}
                   >
-                    <Receipt size={20} />
+                    <Receipt className="size-5" />
                   </Link>
 
                   <Link
                     to={`/ventas/${v.id}`}
                     className="min-w-0 flex-1"
                   >
-                    <p className="truncate text-sm font-bold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-[#E9ECF4] transition-colors hover:text-violet-300">
                       {titulo}
                     </p>
 
-                    <p className="mt-1 truncate text-xs text-slate-500">
+                    <p className="mt-1 truncate text-xs text-slate-400">
                       {canales.get(v.channel_id) ?? 'Canal'} ·{' '}
                       {formatearFecha(v.fecha)}
                     </p>
 
-                    <p className="mt-0.5 text-[11px] text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-slate-500">
                       {c.piezas} {c.piezas === 1 ? 'pieza' : 'piezas'}
                       {v.id_orden ? ` · Orden ${v.id_orden}` : ''}
                     </p>
@@ -324,41 +424,41 @@ export function SalesPage() {
 
                   <div className="shrink-0 text-right">
                     <p
-                      className={`text-sm font-bold tabular-nums ${
+                      className={`text-sm font-bold tabular-nums sm:text-base ${
                         principal < 0
-                          ? 'text-rose-600'
+                          ? 'text-rose-400'
                           : c.utilidad !== null
-                            ? 'text-emerald-600'
-                            : 'text-slate-900'
+                            ? 'text-emerald-400'
+                            : 'text-[#E9ECF4]'
                       }`}
                     >
                       {formatMXN(principal)}
                     </p>
 
-                    <p className="mt-0.5 text-[10px] text-slate-400">
+                    <p className="mt-0.5 text-[10px] text-slate-500">
                       {c.utilidad !== null ? 'Utilidad' : 'Neto sin costo'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-3.5 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-white/[0.015] px-4 py-3 sm:px-5">
                   <div className="flex min-w-0 items-center gap-2">
                     {pendienteCobro ? (
                       <span
                         className={`flex items-center gap-1.5 text-xs font-semibold ${
-                          vencida ? 'text-rose-600' : 'text-amber-700'
+                          vencida ? 'text-rose-400' : 'text-amber-400'
                         }`}
                       >
                         {vencida ? (
-                          <AlertCircle size={14} />
+                          <AlertCircle className="size-3.5" />
                         ) : (
-                          <Clock3 size={14} />
+                          <Clock3 className="size-3.5" />
                         )}
                         {textoEstado}
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-                        <Check size={14} />
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                        <Check className="size-3.5" />
                         {textoEstado}
                       </span>
                     )}
@@ -369,14 +469,14 @@ export function SalesPage() {
                       size="sm"
                       variant="outline"
                       disabled={liberando !== null}
-                      className="h-8 rounded-lg border-emerald-200 bg-white px-3 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+                      className="h-8 rounded-lg border-emerald-400/20 bg-emerald-500/[0.06] px-3 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/15 hover:text-emerald-300"
                       onClick={() => void liberar(v.id)}
                     >
                       {liberando === v.id ? (
                         'Actualizando...'
                       ) : (
                         <>
-                          <Check size={14} className="mr-1" />
+                          <Check className="mr-1 size-3.5" />
                           Liberado
                         </>
                       )}
@@ -390,8 +490,8 @@ export function SalesPage() {
 
         {/* Nota de utilidad */}
         {delMes.length > 0 && sinCosto > 0 && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-500">
-            <Package size={16} className="mt-0.5 shrink-0 text-slate-400" />
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/[0.08] bg-[#202432] p-3.5 text-xs leading-relaxed text-slate-400">
+            <Package className="mt-0.5 size-4 shrink-0 text-slate-500" />
             <p>
               La utilidad mostrada suma únicamente las ventas con costos
               completos. Completa los costos de tus productos para obtener un
@@ -404,10 +504,10 @@ export function SalesPage() {
       {/* Botón flotante */}
       <Button
         onClick={() => navigate('/ventas/nueva')}
-        className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-20 size-14 rounded-2xl bg-gradient-to-br from-[#172554] to-[#6336a9] shadow-lg shadow-indigo-950/20 transition hover:scale-105 hover:opacity-95"
+        className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-20 size-14 rounded-2xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] text-white shadow-lg shadow-violet-950/30 transition-all duration-200 hover:scale-105 hover:brightness-110 md:bottom-6 md:right-6"
         aria-label="Registrar venta"
       >
-        <Plus size={25} />
+        <Plus className="size-6" />
       </Button>
     </div>
   )

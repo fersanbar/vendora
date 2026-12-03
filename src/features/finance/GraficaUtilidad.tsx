@@ -20,14 +20,19 @@ export function GraficaUtilidad({
   return (
     <div className="w-full">
       {datos.length === 0 ? (
-        <div className="flex h-44 items-center justify-center rounded-xl bg-slate-50">
-          <p className="text-sm text-slate-400">
-            Aún no hay datos para mostrar.
-          </p>
+        <div className="flex h-48 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#171923]">
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-violet-500/10">
+              <span className="text-lg text-violet-400">∅</span>
+            </div>
+            <p className="text-sm text-slate-400">
+              Aún no hay datos para mostrar.
+            </p>
+          </div>
         </div>
       ) : (
         <>
-          <div className="h-48 w-full">
+          <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={datos}
@@ -38,7 +43,7 @@ export function GraficaUtilidad({
                   tickLine={false}
                   axisLine={false}
                   tick={{ fontSize: 11, fill: '#94a3b8' }}
-                  tickMargin={10}
+                  tickMargin={12}
                   minTickGap={12}
                 />
 
@@ -46,31 +51,31 @@ export function GraficaUtilidad({
 
                 <ReferenceLine
                   y={0}
-                  stroke="#cbd5e1"
-                  strokeDasharray="3 3"
+                  stroke="rgba(148,163,184,0.35)"
+                  strokeDasharray="4 4"
                 />
 
                 <Tooltip
-                  cursor={{ fill: '#f8fafc' }}
+                  cursor={{ fill: 'rgba(167,139,250,0.06)' }}
                   formatter={(valor) => [
                     formatMXN(Number(valor)),
                     'Utilidad neta',
                   ]}
                   contentStyle={{
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #e2e8f0',
+                    backgroundColor: '#202432',
+                    border: '1px solid rgba(255,255,255,0.10)',
                     borderRadius: '12px',
-                    boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+                    boxShadow: '0 12px 30px rgba(0,0,0,0.3)',
                     padding: '10px 14px',
                     fontSize: '12px',
                   }}
                   labelStyle={{
-                    color: '#64748b',
+                    color: '#94a3b8',
                     fontWeight: 600,
                     marginBottom: 4,
                   }}
                   itemStyle={{
-                    color: '#172554',
+                    color: '#c4b5fd',
                     fontWeight: 700,
                   }}
                 />
@@ -85,7 +90,7 @@ export function GraficaUtilidad({
                   {datos.map((d, index) => (
                     <Cell
                       key={`${d.mes}-${index}`}
-                      fill={d.utilidad < 0 ? '#e11d48' : '#7c3aed'}
+                      fill={d.utilidad < 0 ? '#fb7185' : '#a78bfa'}
                     />
                   ))}
                 </Bar>
@@ -93,15 +98,19 @@ export function GraficaUtilidad({
             </ResponsiveContainer>
           </div>
 
-          <div className="mt-2 flex items-center justify-center gap-5">
-            <div className="flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-violet-600" />
-              <span className="text-xs text-slate-500">Utilidad positiva</span>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-3">
+            <div className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-violet-400" />
+              <span className="text-xs font-medium text-slate-400">
+                Utilidad positiva
+              </span>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-rose-600" />
-              <span className="text-xs text-slate-500">Pérdida</span>
+            <div className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-rose-400" />
+              <span className="text-xs font-medium text-slate-400">
+                Pérdida
+              </span>
             </div>
           </div>
         </>

@@ -16,7 +16,7 @@ export default defineConfig({
         short_name: "VENDORA",
         description: "Controla tu negocio desde el teléfono.",
         lang: "es",
-        start_url: "/",
+        start_url: "/inicio",
         display: "standalone",
         background_color: "#ffffff",
         theme_color: "#0a0a0a",

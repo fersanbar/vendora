@@ -41,3 +41,7 @@ export function etiquetaMesCorta(periodo: string): string {
   const [y, m] = periodo.split('-').map(Number)
   return new Intl.DateTimeFormat('es-MX', { month: 'short' }).format(new Date(y, m - 1, 1)).replace('.', '')
 }
+
+export function formatearFechaIso(iso: string): string {
+  return new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso))
+}

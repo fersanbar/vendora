@@ -1,17 +1,18 @@
-import { createContext, useContext } from 'react'
-import type { Session, User } from '@supabase/supabase-js'
+import { createContext, useContext } from "react";
+import type { Session, User } from "@supabase/supabase-js";
 
 export interface AuthState {
-  session: Session | null
-  user: User | null
-  loading: boolean
-  signOut: () => Promise<void>
+  session: Session | null;
+  user: User | null;
+  loading: boolean;
+  isOwner: boolean;
+  signOut: () => Promise<void>;
 }
 
-export const AuthContext = createContext<AuthState | null>(null)
+export const AuthContext = createContext<AuthState | null>(null);
 
 export function useAuth(): AuthState {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth debe usarse dentro de AuthProvider')
-  return ctx
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth debe usarse dentro de AuthProvider");
+  return ctx;
 }

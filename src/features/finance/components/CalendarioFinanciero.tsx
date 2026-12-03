@@ -148,13 +148,13 @@ function construirEventos(datos: DatosFinancieros): Evento[] {
 function colorEvento(tipo: TipoEvento) {
   switch (tipo) {
     case 'venta':
-      return 'bg-emerald-500'
+      return 'bg-emerald-400'
     case 'gasto':
     case 'compra':
     case 'publicidad':
-      return 'bg-rose-500'
+      return 'bg-rose-400'
     case 'liberacion':
-      return 'bg-blue-500'
+      return 'bg-blue-400'
   }
 }
 
@@ -163,15 +163,15 @@ function IconoEvento({ tipo }: { tipo: TipoEvento }) {
 
   switch (tipo) {
     case 'venta':
-      return <ArrowDownLeft className={`${clases} text-emerald-600`} />
+      return <ArrowDownLeft className={`${clases} text-emerald-400`} />
     case 'liberacion':
-      return <Wallet className={`${clases} text-blue-600`} />
+      return <Wallet className={`${clases} text-blue-400`} />
     case 'compra':
-      return <ShoppingCart className={`${clases} text-rose-600`} />
+      return <ShoppingCart className={`${clases} text-rose-400`} />
     case 'publicidad':
-      return <Megaphone className={`${clases} text-rose-600`} />
+      return <Megaphone className={`${clases} text-rose-400`} />
     case 'gasto':
-      return <ArrowUpRight className={`${clases} text-rose-600`} />
+      return <ArrowUpRight className={`${clases} text-rose-400`} />
   }
 }
 
@@ -189,13 +189,13 @@ function TarjetaDia({
   icono: typeof Wallet
 }) {
   const estilos = {
-    emerald: 'bg-emerald-50 text-emerald-700',
-    rose: 'bg-rose-50 text-rose-700',
-    blue: 'bg-blue-50 text-blue-700',
+    emerald: 'border-emerald-400/15 bg-emerald-500/[0.08] text-emerald-300',
+    rose: 'border-rose-400/15 bg-rose-500/[0.08] text-rose-300',
+    blue: 'border-blue-400/15 bg-blue-500/[0.08] text-blue-300',
   }
 
   return (
-    <div className={`min-w-0 rounded-2xl p-3 ${estilos[color]}`}>
+    <div className={`min-w-0 rounded-2xl border p-3 ${estilos[color]}`}>
       <div className="flex items-center gap-1.5">
         <Icono className="size-4 shrink-0" />
         <p className="truncate text-[11px] font-semibold">{etiqueta}</p>
@@ -204,7 +204,7 @@ function TarjetaDia({
         {valor}
       </p>
       {detalle && (
-        <p className="mt-1 text-[10px] opacity-75">{detalle}</p>
+        <p className="mt-1 text-[10px] opacity-70">{detalle}</p>
       )}
     </div>
   )
@@ -318,10 +318,10 @@ export function CalendarioFinanciero({
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-[#E9ECF4]">
               Resumen del día
             </h2>
-            <p className="mt-0.5 text-xs capitalize text-slate-500">
+            <p className="mt-0.5 text-xs capitalize text-slate-400">
               {fechaTitulo}
             </p>
           </div>
@@ -329,7 +329,7 @@ export function CalendarioFinanciero({
             <button
               type="button"
               onClick={seleccionarHoy}
-              className="rounded-lg px-3 py-2 text-xs font-semibold text-violet-700 transition hover:bg-violet-50"
+              className="rounded-lg px-3 py-2 text-xs font-semibold text-violet-300 transition hover:bg-violet-500/10"
             >
               Ir a hoy
             </button>
@@ -364,17 +364,17 @@ export function CalendarioFinanciero({
           />
         </div>
 
-        <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#202432] px-4 py-3">
           <div>
-            <p className="text-xs font-semibold text-slate-700">
+            <p className="text-xs font-semibold text-slate-200">
               Flujo de efectivo del día
             </p>
-            <p className="mt-0.5 text-[10px] text-slate-400">
+            <p className="mt-0.5 text-[10px] text-slate-500">
               Liberaciones reales menos gastos
             </p>
           </div>
-          <p className={`text-base font-bold ${
-            flujoEfectivo < 0 ? 'text-rose-600' : 'text-slate-900'
+          <p className={`shrink-0 text-base font-bold ${
+            flujoEfectivo < 0 ? 'text-rose-400' : 'text-[#E9ECF4]'
           }`}>
             {formatMXN(flujoEfectivo)}
           </p>
@@ -384,27 +384,27 @@ export function CalendarioFinanciero({
       {/* Calendario */}
       <div>
         <div className="mb-3">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-[#E9ECF4]">
             Calendario financiero
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-slate-400">
             Selecciona un día para consultar sus movimientos
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm sm:p-4">
+        <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202432] p-3 shadow-sm sm:p-4">
           <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => cambiarMes(-1)}
-              className="flex size-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              className="flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#171923] text-slate-300 transition hover:border-violet-400/30 hover:bg-white/[0.05] hover:text-violet-300"
               aria-label="Mes anterior"
             >
               <ChevronLeft className="size-5" />
             </button>
 
             <div className="text-center">
-              <p className="font-bold text-slate-900">
+              <p className="font-bold capitalize text-[#E9ECF4]">
                 {MESES[mes.getMonth()]} {mes.getFullYear()}
               </p>
             </div>
@@ -412,7 +412,7 @@ export function CalendarioFinanciero({
             <button
               type="button"
               onClick={() => cambiarMes(1)}
-              className="flex size-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              className="flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#171923] text-slate-300 transition hover:border-violet-400/30 hover:bg-white/[0.05] hover:text-violet-300"
               aria-label="Mes siguiente"
             >
               <ChevronRight className="size-5" />
@@ -423,7 +423,7 @@ export function CalendarioFinanciero({
             {DIAS.map((dia, i) => (
               <div
                 key={i}
-                className="pb-2 text-center text-[11px] font-semibold text-slate-400"
+                className="pb-2 text-center text-[11px] font-semibold text-slate-500"
               >
                 {dia}
               </div>
@@ -446,16 +446,21 @@ export function CalendarioFinanciero({
                   key={fecha}
                   type="button"
                   onClick={() => setDiaSeleccionado(fecha)}
+                  aria-pressed={seleccionado}
                   className={`flex min-h-[62px] flex-col items-center rounded-xl border p-1.5 transition sm:min-h-[72px] ${
                     seleccionado
-                      ? 'border-violet-500 bg-violet-50 ring-1 ring-violet-500'
+                      ? 'border-violet-400/50 bg-violet-500/15 ring-1 ring-violet-400/30'
                       : esHoy
-                        ? 'border-violet-200 bg-violet-50/40'
-                        : 'border-transparent hover:border-slate-200 hover:bg-slate-50'
+                        ? 'border-violet-400/30 bg-violet-500/[0.07]'
+                        : 'border-transparent hover:border-white/[0.08] hover:bg-white/[0.04]'
                   }`}
                 >
                   <span className={`text-xs font-semibold ${
-                    seleccionado ? 'text-violet-700' : 'text-slate-700'
+                    seleccionado
+                      ? 'text-violet-300'
+                      : esHoy
+                        ? 'text-violet-300'
+                        : 'text-slate-300'
                   }`}>
                     {dia}
                   </span>
@@ -470,7 +475,7 @@ export function CalendarioFinanciero({
                   </div>
 
                   {movimientos.length > 0 && (
-                    <span className="mt-1 text-[9px] font-medium text-slate-400">
+                    <span className="mt-1 text-[9px] font-medium text-slate-500">
                       {movimientos.length} mov.
                     </span>
                   )}
@@ -479,7 +484,7 @@ export function CalendarioFinanciero({
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-100 pt-3">
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/[0.07] pt-3">
             {[
               { tipo: 'venta' as const, texto: 'Ingresos' },
               { tipo: 'gasto' as const, texto: 'Gastos' },
@@ -487,7 +492,7 @@ export function CalendarioFinanciero({
             ].map((item) => (
               <div key={item.texto} className="flex items-center gap-1.5">
                 <span className={`size-2 rounded-full ${colorEvento(item.tipo)}`} />
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-slate-400">
                   {item.texto}
                 </span>
               </div>
@@ -497,19 +502,19 @@ export function CalendarioFinanciero({
       </div>
 
       {/* Movimientos de la fecha seleccionada */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-        <div className="border-b border-slate-100 p-4">
+      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202432] shadow-sm">
+        <div className="border-b border-white/[0.07] p-4">
           <div className="flex items-center gap-2">
-            <CalendarDays className="size-4 text-violet-600" />
+            <CalendarDays className="size-4 text-violet-400" />
             <div>
-              <h3 className="text-sm font-bold capitalize text-slate-900">
+              <h3 className="text-sm font-bold capitalize text-[#E9ECF4]">
                 Movimientos del día
               </h3>
-              <p className="mt-0.5 text-xs capitalize text-slate-500">
+              <p className="mt-0.5 text-xs capitalize text-slate-400">
                 {fechaTitulo}
               </p>
             </div>
-            <span className="ml-auto rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">
+            <span className="ml-auto rounded-full border border-white/[0.06] bg-[#171923] px-2.5 py-1 text-[10px] font-semibold text-slate-300">
               {eventosDia.length}
             </span>
           </div>
@@ -518,11 +523,11 @@ export function CalendarioFinanciero({
         <div className="p-4">
           {eventosDia.length === 0 ? (
             <div className="py-6 text-center">
-              <CalendarDays className="mx-auto size-7 text-slate-300" />
-              <p className="mt-2 text-sm font-medium text-slate-600">
+              <CalendarDays className="mx-auto size-7 text-slate-600" />
+              <p className="mt-2 text-sm font-medium text-slate-300">
                 No hay movimientos este día
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-500">
                 Selecciona otra fecha para consultar sus movimientos.
               </p>
             </div>
@@ -530,20 +535,20 @@ export function CalendarioFinanciero({
             <div className="space-y-4">
               {eventosDia.map((evento) => (
                 <div key={evento.id} className="flex items-start gap-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-slate-50">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-[#171923]">
                     <IconoEvento tipo={evento.tipo} />
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-slate-800">
+                    <p className="text-sm font-semibold text-slate-200">
                       {evento.titulo}
                     </p>
-                    <p className="mt-0.5 truncate text-xs text-slate-400">
+                    <p className="mt-0.5 truncate text-xs text-slate-500">
                       {evento.descripcion}
                     </p>
 
                     {evento.estado === 'pendiente' && (
-                      <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+                      <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-amber-400/15 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
                         <Clock3 className="size-3" />
                         Fecha estimada · Pendiente
                       </span>
@@ -552,10 +557,10 @@ export function CalendarioFinanciero({
 
                   <span className={`shrink-0 text-sm font-bold ${
                     evento.tipo === 'venta'
-                      ? 'text-emerald-600'
+                      ? 'text-emerald-400'
                       : evento.tipo === 'liberacion'
-                        ? 'text-blue-600'
-                        : 'text-rose-600'
+                        ? 'text-blue-400'
+                        : 'text-rose-400'
                   }`}>
                     {evento.tipo === 'venta'
                       ? '+'

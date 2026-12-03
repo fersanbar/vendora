@@ -26,16 +26,14 @@ import { agruparLineas } from '@/features/sales/pedidos'
 function Linea({
   etiqueta,
   valor,
-  clase = '',
 }: {
   etiqueta: string
   valor: string
-  clase?: string
 }) {
   return (
-    <div className={`flex items-center justify-between gap-3 py-2 ${clase}`}>
-      <span className="text-sm text-slate-500">{etiqueta}</span>
-      <span className="text-sm font-medium tabular-nums text-slate-800">
+    <div className="flex items-center justify-between gap-3 py-3">
+      <span className="text-sm text-slate-400">{etiqueta}</span>
+      <span className="text-right text-sm font-medium tabular-nums text-[#E9ECF4]">
         {valor}
       </span>
     </div>
@@ -58,27 +56,31 @@ function AccesoFinanzas({
   return (
     <Link
       to={to}
-      className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/30 transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-md hover:shadow-violet-100/50"
+      className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/30 hover:bg-[#252a3a] sm:p-5"
     >
       <div className="flex min-w-0 items-center gap-3">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-600 transition group-hover:bg-violet-50 group-hover:text-violet-600">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 transition-colors group-hover:bg-violet-500/20 group-hover:text-violet-300">
           <Icon className="size-5" />
         </div>
 
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-800">{titulo}</p>
-          <p className="mt-0.5 truncate text-xs text-slate-500">
+          <p className="text-sm font-semibold text-[#E9ECF4]">
+            {titulo}
+          </p>
+
+          <p className="mt-0.5 truncate text-xs text-slate-400">
             {descripcion}
           </p>
+
           {valor && (
-            <p className="mt-1 text-xs font-semibold tabular-nums text-slate-700">
+            <p className="mt-1 text-xs font-semibold tabular-nums text-slate-300">
               {valor}
             </p>
           )}
         </div>
       </div>
 
-      <ChevronRight className="size-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-violet-600" />
+      <ChevronRight className="size-4 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-violet-400" />
     </Link>
   )
 }
@@ -106,12 +108,18 @@ export function FinanzasPage() {
 
   if (datos === undefined) {
     return (
-      <div className="min-h-full bg-slate-50/70 px-4 py-5 sm:px-6">
-        <div className="mx-auto max-w-5xl space-y-4">
-          <div className="h-10 w-48 animate-pulse rounded-xl bg-slate-200" />
-          <div className="h-12 animate-pulse rounded-xl bg-slate-200" />
-          <div className="h-44 animate-pulse rounded-2xl bg-slate-200" />
-          <div className="h-52 animate-pulse rounded-2xl bg-slate-200" />
+      <div className="min-h-full bg-[#171923] px-4 pb-10 pt-5 text-[#E9ECF4] sm:px-6 sm:pt-7 lg:px-8">
+        <div className="mx-auto max-w-[1600px] space-y-5">
+          <div className="h-10 w-40 animate-pulse rounded-lg bg-white/[0.06]" />
+
+          <div className="h-14 animate-pulse rounded-2xl bg-[#202432]" />
+
+          <div className="h-44 animate-pulse rounded-2xl bg-[#202432]" />
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="h-64 animate-pulse rounded-2xl bg-[#202432]" />
+            <div className="h-64 animate-pulse rounded-2xl bg-[#202432]" />
+          </div>
         </div>
       </div>
     )
@@ -120,9 +128,11 @@ export function FinanzasPage() {
   const ventasMes = datos.ventas.filter((v) =>
     v.fecha.startsWith(periodo),
   )
+
   const gastosMes = datos.gastos.filter((g) =>
     g.fecha.startsWith(periodo),
   )
+
   const anunciosMes = datos.anuncios.filter((a) =>
     a.fecha.startsWith(periodo),
   )
@@ -139,59 +149,64 @@ export function FinanzasPage() {
     publicidad: anunciosMes.map((a) => a.monto),
   })
 
-  const colorNeta =
-    r.utilidadNeta < 0 ? 'text-rose-300' : 'text-emerald-300'
-
   const utilidadPositiva = r.utilidadNeta >= 0
 
-  return (
-    <div className="min-h-full bg-slate-50/70 px-4 pb-8 pt-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
-        {/* Encabezado */}
-        <div className="mb-6 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
-              <ChartNoAxesCombined className="size-6" />
-            </div>
+  const colorNeta = utilidadPositiva
+    ? 'text-emerald-300'
+    : 'text-rose-300'
 
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+  return (
+    <div className="min-h-full bg-[#171923] px-4 pb-28 pt-5 text-[#E9ECF4] sm:px-6 sm:pb-10 sm:pt-7 lg:px-8">
+      <div className="mx-auto max-w-[1600px]">
+        {/* Encabezado */}
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+                <ChartNoAxesCombined className="size-5" />
+              </div>
+
+              <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 Finanzas
               </h1>
-              <p className="mt-0.5 text-sm text-slate-500">
-                El estado financiero de tu negocio.
-              </p>
             </div>
           </div>
 
-          <SyncStatus />
-        </div>
+          <div className="rounded-xl border border-white/[0.08] bg-[#202432] p-2">
+            <SyncStatus />
+          </div>
+        </header>
 
         {/* Periodo */}
-        <div className="mb-5">
+        <section className="mt-8 rounded-2xl border border-white/[0.08] bg-[#202432] p-3 shadow-sm sm:p-4">
           <NavegadorMes periodo={periodo} onChange={setPeriodo} />
-        </div>
+        </section>
 
         {/* Utilidad neta */}
-        <section className="relative mb-4 overflow-hidden rounded-3xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] p-5 text-white shadow-lg shadow-indigo-950/10 sm:p-7">
+        <section className="relative mt-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] p-5 shadow-lg shadow-indigo-950/20 sm:p-7">
           <div className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-4 -top-8 size-40 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -bottom-20 left-1/3 size-48 rounded-full bg-white/5 blur-3xl" />
 
           <div className="relative">
             <div className="flex items-center gap-2">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-white/10">
-                <CircleDollarSign className="size-4 text-white/80" />
+              <div className="flex size-9 items-center justify-center rounded-xl bg-white/10">
+                <CircleDollarSign className="size-[18px] text-white/80" />
               </div>
-              <p className="text-sm font-medium text-white/75">
-                Utilidad neta del mes
-              </p>
+
+              <div>
+                <p className="text-sm font-medium text-white/75">
+                  Utilidad neta del periodo
+                </p>
+
+                <p className="text-xs text-white/45">
+                  Resultado después de gastos y publicidad
+                </p>
+              </div>
             </div>
 
-            <p className="mt-4 text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">
-              <span className={colorNeta}>
-                {formatMXN(r.utilidadNeta)}
-              </span>
+            <p className={`mt-5 break-words text-3xl font-bold tracking-tight tabular-nums sm:text-4xl ${colorNeta}`}>
+              {formatMXN(r.utilidadNeta)}
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -207,34 +222,39 @@ export function FinanzasPage() {
                 ) : (
                   <AlertCircle className="size-3.5" />
                 )}
-                {utilidadPositiva ? 'Resultado positivo' : 'Resultado negativo'}
+
+                {utilidadPositiva
+                  ? 'Resultado positivo'
+                  : 'Resultado negativo'}
               </span>
 
               <span className="text-xs text-white/55">
-                {ventasMes.length} {ventasMes.length === 1 ? 'pedido' : 'pedidos'} registrados
+                {ventasMes.length}{' '}
+                {ventasMes.length === 1 ? 'pedido' : 'pedidos'} registrados
               </span>
             </div>
           </div>
         </section>
 
         {/* Desglose financiero */}
-        <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/40 sm:p-5">
-          <div className="mb-3 flex items-center justify-between">
+        <section className="mt-5 rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm sm:p-5">
+          <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-base font-semibold text-white">
                 Desglose financiero
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+
+              <p className="mt-1 text-xs text-slate-400">
                 Cómo se compone tu resultado.
               </p>
             </div>
 
-            <div className="flex size-9 items-center justify-center rounded-xl bg-slate-50 text-slate-500">
-              <ReceiptText className="size-4" />
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+              <ReceiptText className="size-[18px]" />
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="mt-3 divide-y divide-white/[0.06]">
             <Linea
               etiqueta="Ingresos por ventas"
               valor={formatMXN(r.ingresos)}
@@ -256,13 +276,14 @@ export function FinanzasPage() {
             />
           </div>
 
-          <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-3">
-            <span className="text-sm font-bold text-slate-800">
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#171923] px-3 py-3">
+            <span className="text-sm font-semibold text-[#E9ECF4]">
               Utilidad neta
             </span>
+
             <span
               className={`text-base font-bold tabular-nums ${
-                utilidadPositiva ? 'text-emerald-600' : 'text-rose-600'
+                utilidadPositiva ? 'text-emerald-400' : 'text-rose-400'
               }`}
             >
               {formatMXN(r.utilidadNeta)}
@@ -270,9 +291,10 @@ export function FinanzasPage() {
           </div>
 
           {r.ventasSinCosto > 0 && (
-            <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3">
-              <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-600" />
-              <p className="text-xs leading-relaxed text-amber-800">
+            <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-500/[0.08] p-3">
+              <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-400" />
+
+              <p className="text-xs leading-relaxed text-amber-300">
                 {r.ventasSinCosto}{' '}
                 {r.ventasSinCosto === 1
                   ? 'venta sin costo no entra'
@@ -282,20 +304,21 @@ export function FinanzasPage() {
             </div>
           )}
 
-          <p className="mt-3 text-xs leading-relaxed text-slate-400">
+          <p className="mt-3 text-xs leading-relaxed text-slate-500">
             La utilidad no es dinero disponible: no incluye lo pendiente de
             liberar ni las compras de mercancía.
           </p>
         </section>
 
-        {/* Accesos */}
-        <section>
-          <div className="mb-3">
-            <h2 className="text-sm font-bold text-slate-900">
+        {/* Administración financiera */}
+        <section className="mt-9">
+          <div className="mb-4">
+            <h2 className="text-base font-semibold text-white">
               Administración financiera
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Consulta y administra cada parte de tus finanzas.
+
+            <p className="mt-1 text-sm text-slate-400">
+              Gestiona y analiza los movimientos de tu negocio.
             </p>
           </div>
 
@@ -305,7 +328,7 @@ export function FinanzasPage() {
               icon={Wallet}
               titulo="Gastos"
               descripcion="Controla tus gastos operativos."
-              valor={`${formatMXN(r.gastos)} este mes`}
+              valor={`${formatMXN(r.gastos)} este periodo`}
             />
 
             <AccesoFinanzas
@@ -313,14 +336,14 @@ export function FinanzasPage() {
               icon={Megaphone}
               titulo="Publicidad"
               descripcion="Mide tu inversión en anuncios."
-              valor={`${formatMXN(r.publicidad)} este mes`}
+              valor={`${formatMXN(r.publicidad)} este periodo`}
             />
 
             <AccesoFinanzas
               to="/finanzas/flujo"
               icon={ArrowLeftRight}
               titulo="Flujo de efectivo"
-              descripcion="Lo que entra y sale de verdad."
+              descripcion="Lo que realmente entra y sale."
             />
 
             <AccesoFinanzas
@@ -333,9 +356,10 @@ export function FinanzasPage() {
         </section>
 
         {/* Nota */}
-        <div className="mt-6 flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white/70 p-3">
-          <ShoppingCart className="mt-0.5 size-4 shrink-0 text-slate-400" />
-          <p className="text-xs leading-relaxed text-slate-500">
+        <div className="mt-6 flex items-start gap-2 rounded-xl border border-white/[0.08] bg-[#202432] p-3.5">
+          <ShoppingCart className="mt-0.5 size-4 shrink-0 text-slate-500" />
+
+          <p className="text-xs leading-relaxed text-slate-400">
             Recuerda: las compras de mercancía representan inversión en
             inventario, no un gasto operativo. Para conocer tu dinero
             realmente disponible, consulta Flujo de efectivo.

@@ -146,17 +146,17 @@ export function ChannelsPage() {
     return (
       <li className="list-none">
         {estaConfirmando ? (
-          <div className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-rose-400/15 bg-rose-500/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-rose-100 text-rose-600">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-rose-300">
                 <Trash2 className="size-4" />
               </div>
 
               <div>
-                <p className="text-sm font-semibold text-rose-900">
+                <p className="text-sm font-semibold text-rose-200">
                   ¿Eliminar {canal.nombre}?
                 </p>
-                <p className="mt-0.5 text-xs text-rose-700">
+                <p className="mt-0.5 text-xs text-rose-300/70">
                   Esta acción no se puede deshacer.
                 </p>
               </div>
@@ -168,7 +168,7 @@ export function ChannelsPage() {
                 variant="outline"
                 size="sm"
                 disabled={estaProcesando}
-                className="h-9 flex-1 rounded-lg border-slate-200 bg-white sm:flex-none"
+                className="h-9 flex-1 rounded-lg border-white/[0.1] bg-[#202432] text-slate-300 hover:bg-white/[0.06] hover:text-white sm:flex-none"
                 onClick={() => setConfirmando(null)}
               >
                 Cancelar
@@ -179,7 +179,7 @@ export function ChannelsPage() {
                 variant="destructive"
                 size="sm"
                 disabled={estaProcesando}
-                className="h-9 flex-1 rounded-lg sm:flex-none"
+                className="h-9 flex-1 rounded-lg bg-rose-600 text-white hover:bg-rose-500 sm:flex-none"
                 onClick={() => void eliminar(canal)}
               >
                 {estaProcesando ? (
@@ -192,33 +192,33 @@ export function ChannelsPage() {
           </div>
         ) : (
           <div
-            className={`group flex min-h-[76px] items-center justify-between gap-3 rounded-xl px-3 py-3 transition hover:bg-slate-50 sm:px-4 ${
-              canal.activo ? '' : 'opacity-75'
+            className={`group flex min-h-[76px] items-center justify-between gap-3 rounded-xl px-3 py-3 transition hover:bg-white/[0.035] sm:px-4 ${
+              canal.activo ? '' : 'opacity-65'
             }`}
           >
             <div className="flex min-w-0 items-center gap-3">
               <div
                 className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                   canal.activo
-                    ? 'bg-violet-50 text-violet-600'
-                    : 'bg-slate-100 text-slate-400'
+                    ? 'bg-violet-500/10 text-violet-300'
+                    : 'bg-white/[0.05] text-slate-500'
                 }`}
               >
                 <ShoppingBag className="size-5" />
               </div>
 
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-800">
+                <p className="truncate text-sm font-semibold text-[#E9ECF4]">
                   {canal.nombre}
                 </p>
 
                 <div className="mt-1 flex items-center gap-1.5">
                   <span
                     className={`size-1.5 rounded-full ${
-                      canal.activo ? 'bg-emerald-500' : 'bg-slate-400'
+                      canal.activo ? 'bg-emerald-400' : 'bg-slate-500'
                     }`}
                   />
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-400">
                     {canal.activo ? 'Activo' : 'Archivado'}
                   </span>
                 </div>
@@ -228,7 +228,7 @@ export function ChannelsPage() {
             <div className="flex shrink-0 items-center gap-1">
               {estaProcesando ? (
                 <div className="flex size-9 items-center justify-center">
-                  <Loader2 className="size-4 animate-spin text-violet-600" />
+                  <Loader2 className="size-4 animate-spin text-violet-400" />
                 </div>
               ) : (
                 <>
@@ -236,7 +236,7 @@ export function ChannelsPage() {
                     <button
                       type="button"
                       onClick={() => void cambiarEstado(canal, false)}
-                      className="flex size-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-amber-50 hover:text-amber-600"
+                      className="flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-amber-500/10 hover:text-amber-300"
                       aria-label={`Archivar ${canal.nombre}`}
                       title="Archivar canal"
                     >
@@ -246,7 +246,7 @@ export function ChannelsPage() {
                     <button
                       type="button"
                       onClick={() => void cambiarEstado(canal, true)}
-                      className="flex size-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-emerald-50 hover:text-emerald-600"
+                      className="flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-emerald-500/10 hover:text-emerald-300"
                       aria-label={`Restaurar ${canal.nombre}`}
                       title="Restaurar canal"
                     >
@@ -257,7 +257,7 @@ export function ChannelsPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmando(canal.id)}
-                    className="flex size-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                    className="flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-300"
                     aria-label={`Eliminar ${canal.nombre}`}
                     title="Eliminar canal"
                   >
@@ -273,12 +273,12 @@ export function ChannelsPage() {
   }
 
   return (
-    <div className="min-h-full bg-slate-50/70 px-4 pb-8 pt-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+    <div className="min-h-full bg-[#171923] px-4 pb-10 pt-5 text-[#E9ECF4] sm:px-6 sm:pt-7 lg:px-8">
+      <div className="mx-auto max-w-[1600px]">
         {/* Navegación */}
         <Link
           to="/mas"
-          className="mb-5 inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-violet-600"
+          className="mb-5 inline-flex items-center gap-1 text-sm font-medium text-slate-400 transition hover:text-violet-300"
         >
           <ChevronLeft className="size-4" />
           Más opciones
@@ -286,18 +286,16 @@ export function ChannelsPage() {
 
         {/* Encabezado */}
         <div className="mb-6 flex items-start gap-3">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-violet-400/10 bg-violet-500/10 text-violet-300">
             <Store className="size-6" />
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                Canales de venta
-              </h1>
-            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-[#E9ECF4]">
+              Canales de venta
+            </h1>
 
-            <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-500">
+            <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-400">
               Administra los lugares donde vendes y organiza tus operaciones.
             </p>
           </div>
@@ -305,53 +303,53 @@ export function ChannelsPage() {
 
         {/* Resumen */}
         <div className="mb-6 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/40">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#202432] p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-slate-400">
                 Canales activos
               </p>
-              <CheckCircle2 className="size-4 text-emerald-500" />
+              <CheckCircle2 className="size-4 text-emerald-400" />
             </div>
 
-            <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">
+            <p className="mt-2 text-2xl font-bold tabular-nums text-[#E9ECF4]">
               {canales === null ? '—' : activos.length}
             </p>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Disponibles para operar
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/40">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#202432] p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-slate-400">
                 Archivados
               </p>
-              <Archive className="size-4 text-slate-400" />
+              <Archive className="size-4 text-slate-500" />
             </div>
 
-            <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">
+            <p className="mt-2 text-2xl font-bold tabular-nums text-[#E9ECF4]">
               {canales === null ? '—' : archivados.length}
             </p>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Conservan tu historial
             </p>
           </div>
         </div>
 
         {/* Crear canal */}
-        <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/40 sm:p-5">
-          <div className="mb-3 flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+        <section className="mb-6 rounded-2xl border border-white/[0.08] bg-[#202432] p-4 sm:p-5">
+          <div className="mb-4 flex items-center gap-2">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-300">
               <Plus className="size-4" />
             </div>
 
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-[#E9ECF4]">
                 Agregar canal
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Registra una nueva plataforma o punto de venta.
               </p>
             </div>
@@ -362,7 +360,7 @@ export function ChannelsPage() {
               value={nuevo}
               maxLength={40}
               placeholder="Ej. Shopify, Amazon, Tienda física..."
-              className="h-11 min-w-0 rounded-xl border-slate-200 bg-slate-50/50 shadow-none focus-visible:border-violet-400 focus-visible:ring-violet-100"
+              className="h-11 min-w-0 rounded-xl border-white/[0.08] bg-[#171923] text-[#E9ECF4] shadow-none placeholder:text-slate-500 focus-visible:border-violet-400/50 focus-visible:ring-violet-400/10"
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setNuevo(e.target.value)
               }
@@ -371,7 +369,7 @@ export function ChannelsPage() {
             <Button
               type="submit"
               disabled={agregando || !nuevo.trim()}
-              className="h-11 shrink-0 rounded-xl bg-[#172554] px-4 text-white shadow-sm transition hover:bg-[#263b78]"
+              className="h-11 shrink-0 rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] px-4 text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
             >
               {agregando ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -390,7 +388,7 @@ export function ChannelsPage() {
         {error && (
           <div
             role="alert"
-            className="mb-5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+            className="mb-5 flex items-start gap-2 rounded-xl border border-rose-400/15 bg-rose-500/[0.07] p-3 text-sm text-rose-300"
           >
             <AlertCircle className="mt-0.5 size-4 shrink-0" />
             <p>{error}</p>
@@ -399,8 +397,8 @@ export function ChannelsPage() {
 
         {/* Cargando */}
         {canales === null && !error && (
-          <div className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-12 text-sm text-slate-500">
-            <Loader2 className="size-5 animate-spin text-violet-600" />
+          <div className="flex items-center justify-center gap-2 rounded-2xl border border-white/[0.08] bg-[#202432] py-12 text-sm text-slate-400">
+            <Loader2 className="size-5 animate-spin text-violet-400" />
             Cargando canales...
           </div>
         )}
@@ -408,39 +406,39 @@ export function ChannelsPage() {
         {/* Canales activos */}
         {canales !== null && (
           <section>
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">
+                <h2 className="text-sm font-bold text-[#E9ECF4]">
                   Tus canales
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-400">
                   Plataformas disponibles para registrar operaciones.
                 </p>
               </div>
 
-              <span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
+              <span className="shrink-0 rounded-full border border-violet-400/10 bg-violet-500/10 px-2.5 py-1 text-xs font-semibold text-violet-300">
                 {activos.length} activos
               </span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm shadow-slate-200/40">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#202432] p-2">
               {activos.length > 0 ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-white/[0.06]">
                   {activos.map((canal) => (
                     <FilaCanal key={canal.id} canal={canal} />
                   ))}
                 </ul>
               ) : (
                 <div className="px-5 py-10 text-center">
-                  <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
+                  <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-300">
                     <Layers3 className="size-6" />
                   </div>
 
-                  <h3 className="mt-3 text-sm font-bold text-slate-900">
+                  <h3 className="mt-3 text-sm font-bold text-[#E9ECF4]">
                     Aún no tienes canales activos
                   </h3>
 
-                  <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                  <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-slate-400">
                     Agrega tu primer canal para organizar tus ventas y productos.
                   </p>
                 </div>
@@ -452,9 +450,9 @@ export function ChannelsPage() {
         {/* Canales archivados */}
         {canales !== null && archivados.length > 0 && (
           <section className="mt-8">
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-700">
+                <h2 className="text-sm font-bold text-slate-300">
                   Canales archivados
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
@@ -462,13 +460,13 @@ export function ChannelsPage() {
                 </p>
               </div>
 
-              <span className="rounded-full bg-slate-200/70 px-2.5 py-1 text-xs font-semibold text-slate-600">
+              <span className="shrink-0 rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-1 text-xs font-semibold text-slate-400">
                 {archivados.length}
               </span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm shadow-slate-200/40">
-              <ul className="divide-y divide-slate-100">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#202432] p-2">
+              <ul className="divide-y divide-white/[0.06]">
                 {archivados.map((canal) => (
                   <FilaCanal key={canal.id} canal={canal} />
                 ))}
@@ -478,20 +476,14 @@ export function ChannelsPage() {
         )}
 
         {/* Nota informativa */}
-        <div className="mt-6 flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white/70 p-3">
-          <InfoIcon />
-          <p className="text-xs leading-relaxed text-slate-500">
+        <div className="mt-6 flex items-start gap-2 rounded-xl border border-white/[0.06] bg-[#202432]/70 p-3">
+          <AlertCircle className="mt-0.5 size-4 shrink-0 text-slate-500" />
+          <p className="text-xs leading-relaxed text-slate-400">
             La comisión, los cargos y los tiempos de liberación se configuran
             por producto. Archivar un canal conserva su historial.
           </p>
         </div>
       </div>
     </div>
-  )
-}
-
-function InfoIcon() {
-  return (
-    <AlertCircle className="mt-0.5 size-4 shrink-0 text-slate-400" />
   )
 }

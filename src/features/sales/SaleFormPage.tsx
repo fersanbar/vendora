@@ -63,7 +63,7 @@ interface Props {
 function Linea({
   etiqueta,
   valor,
-  clase = 'text-slate-500',
+  clase = 'text-slate-400',
 }: {
   etiqueta: string
   valor: string
@@ -311,23 +311,30 @@ function SaleForm({
 
   const colorUtilidad =
     calculo && calculo.utilidad !== null && calculo.utilidad < 0
-      ? 'text-rose-600'
-      : 'text-emerald-600'
+      ? 'text-rose-400'
+      : 'text-emerald-400'
+
+  const cardClass =
+    'rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm sm:p-5'
+
+  const headingClass = 'font-semibold text-[#E9ECF4]'
+  const mutedClass = 'text-slate-400'
 
   return (
-    <div className="min-h-screen bg-slate-50/70 px-4 pb-44 pt-4">
-      <div className="mx-auto max-w-2xl">
+    <div className="min-h-screen bg-[#171923] px-4 pb-44 pt-5 text-[#E9ECF4] sm:px-6 sm:pt-7">
+      <div className="mx-auto max-w-3xl">
         <Link
           to="/ventas"
-          className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-violet-700"
+          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-violet-300"
         >
           <ChevronLeft size={17} />
           Ventas
         </Link>
 
-        <div className="mb-6">
-          <div className="mb-3 flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-sm">
+        {/* Encabezado */}
+        <div className="mb-7">
+          <div className="mb-3 flex items-center gap-2.5">
+            <div className="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-lg shadow-violet-950/20">
               <ShoppingBag size={20} />
             </div>
             <span className="text-xs font-bold tracking-[0.18em] text-slate-500">
@@ -335,28 +342,34 @@ function SaleForm({
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             {venta ? 'Editar venta' : 'Nueva venta'}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1.5 text-sm text-slate-400">
             Registra los productos y revisa cuánto recibirás por este pedido.
           </p>
         </div>
 
-        <div className="space-y-6">
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="mb-4 flex items-center gap-2">
-              <ReceiptText size={18} className="text-violet-700" />
-              <h2 className="font-bold text-slate-900">
-                Información del pedido
-              </h2>
+        <div className="space-y-5">
+          {/* Información del pedido */}
+          <section className={cardClass}>
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+                <ReceiptText size={18} />
+              </div>
+              <div>
+                <h2 className={headingClass}>Información del pedido</h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Datos generales de la operación
+                </p>
+              </div>
             </div>
 
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <Label
                   htmlFor="canal"
-                  className="text-sm font-semibold text-slate-700"
+                  className="text-sm font-medium text-slate-300"
                 >
                   Canal de venta
                 </Label>
@@ -369,7 +382,7 @@ function SaleForm({
                     setCanalId(e.target.value)
                     setError(null)
                   }}
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100 disabled:bg-slate-50 disabled:text-slate-400"
+                  className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#171923] px-3 text-sm text-[#E9ECF4] outline-none transition focus:border-violet-400/50 focus:ring-2 focus:ring-violet-500/10 disabled:bg-white/[0.03] disabled:text-slate-500"
                 >
                   {canalesVisibles.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -391,7 +404,7 @@ function SaleForm({
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Campo
                   id="fecha"
                   label="Fecha de venta"
@@ -416,12 +429,14 @@ function SaleForm({
             </div>
           </section>
 
+          {/* Productos */}
           <section>
             <div className="mb-3 flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-bold text-slate-900">Productos</h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {lineas.length} {lineas.length === 1 ? 'producto' : 'productos'} en el pedido
+                <h2 className="font-semibold text-white">Productos</h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  {lineas.length}{' '}
+                  {lineas.length === 1 ? 'producto' : 'productos'} en el pedido
                 </p>
               </div>
 
@@ -429,7 +444,7 @@ function SaleForm({
                 size="sm"
                 disabled={!canalId}
                 onClick={() => abrirLinea(null)}
-                className="rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] shadow-sm"
+                className="rounded-xl bg-gradient-to-r from-[#172554] via-[#202f69] to-[#6336a9] font-semibold text-white shadow-lg shadow-violet-950/20 hover:brightness-110"
               >
                 <Plus size={16} className="mr-1.5" />
                 Agregar
@@ -437,14 +452,14 @@ function SaleForm({
             </div>
 
             {lineas.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-9 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-700">
-                  <Package size={23} />
+              <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#202432] px-5 py-10 text-center">
+                <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
+                  <Package size={24} />
                 </div>
-                <p className="font-semibold text-slate-800">
+                <p className="font-semibold text-white">
                   Tu pedido está vacío
                 </p>
-                <p className="mx-auto mt-1 max-w-xs text-sm text-slate-500">
+                <p className="mx-auto mt-1 max-w-xs text-sm text-slate-400">
                   Agrega los productos que forman parte de esta venta.
                 </p>
                 <Button
@@ -452,14 +467,14 @@ function SaleForm({
                   variant="outline"
                   disabled={!canalId}
                   onClick={() => abrirLinea(null)}
-                  className="mt-4 rounded-xl border-violet-200 text-violet-700 hover:bg-violet-50"
+                  className="mt-4 rounded-xl border-violet-400/20 bg-violet-500/5 text-violet-300 hover:border-violet-400/40 hover:bg-violet-500/10 hover:text-violet-200"
                 >
                   <Plus size={16} className="mr-1.5" />
                   Agregar primer producto
                 </Button>
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {lineas.map((l) => {
                   const excede =
                     (pedido.get(l.product_id) ?? 0) >
@@ -468,34 +483,34 @@ function SaleForm({
                   return (
                     <div
                       key={l.key}
-                      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-slate-300"
+                      className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202432] transition-colors hover:border-violet-400/25"
                     >
-                      <div className="flex items-center gap-2 p-3">
+                      <div className="flex items-center gap-2 p-3 sm:p-4">
                         <button
                           type="button"
                           onClick={() => abrirLinea(l)}
                           className="flex min-h-[62px] min-w-0 flex-1 items-center gap-3 rounded-xl px-1 text-left"
                         >
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
                             <Package size={19} />
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold text-slate-900">
+                            <p className="truncate text-sm font-semibold text-[#E9ECF4]">
                               {nombres.get(l.product_id) ??
                                 'Producto eliminado'}
                             </p>
-                            <p className="mt-1 text-xs text-slate-500">
+                            <p className="mt-1 text-xs text-slate-400">
                               {l.cantidad} × {formatMXN(l.precio_unitario)}
                             </p>
-                            <p className="text-[11px] text-slate-400">
+                            <p className="mt-0.5 text-[11px] text-slate-500">
                               Comisión y cargo: {formatMXN(l.comision + l.cargo_fijo)}
                             </p>
                           </div>
                         </button>
 
-                        <div className="text-right">
-                          <p className="text-sm font-bold tabular-nums text-slate-900">
+                        <div className="shrink-0 text-right">
+                          <p className="text-sm font-bold tabular-nums text-[#E9ECF4]">
                             {formatMXN(
                               totalLinea(l.cantidad, l.precio_unitario),
                             )}
@@ -508,7 +523,7 @@ function SaleForm({
                               )
                             }
                             aria-label="Quitar producto"
-                            className="mt-2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                            className="mt-2 inline-flex size-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-400"
                           >
                             <X size={17} />
                           </button>
@@ -516,7 +531,7 @@ function SaleForm({
                       </div>
 
                       {excede && (
-                        <div className="flex items-start gap-2 border-t border-rose-100 bg-rose-50 px-4 py-2.5 text-xs text-rose-700">
+                        <div className="flex items-start gap-2 border-t border-rose-400/10 bg-rose-500/[0.07] px-4 py-2.5 text-xs text-rose-300">
                           <AlertCircle
                             size={15}
                             className="mt-0.5 shrink-0"
@@ -534,7 +549,7 @@ function SaleForm({
             )}
 
             {productosExcedidos > 0 && (
-              <p className="mt-2 text-xs text-rose-600">
+              <p className="mt-2 text-xs text-rose-400">
                 Revisa las existencias antes de registrar esta venta.
               </p>
             )}
@@ -542,21 +557,27 @@ function SaleForm({
 
           {lineas.length > 0 && (
             <>
-              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="mb-3 flex items-center gap-2">
-                  <Truck size={18} className="text-violet-700" />
-                  <h2 className="font-bold text-slate-900">
-                    Cargos del pedido
-                  </h2>
+              {/* Cargos */}
+              <section className={cardClass}>
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+                    <Truck size={18} />
+                  </div>
+                  <div>
+                    <h2 className={headingClass}>Cargos del pedido</h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Costos adicionales de la operación
+                    </p>
+                  </div>
                 </div>
 
-                <p className="mb-4 text-xs leading-relaxed text-slate-500">
+                <p className="mb-4 text-xs leading-relaxed text-slate-400">
                   Estos importes se registran una sola vez por pedido, no por
                   cada producto. Ajusta los valores según el cobro real del
                   canal.
                 </p>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Campo
                     id="envio"
                     label="Costo de envío"
@@ -577,7 +598,7 @@ function SaleForm({
 
                 <button
                   type="button"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 transition hover:text-violet-900"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-400 transition hover:text-violet-300"
                   onClick={() => {
                     setOv((prev) => ({
                       ...prev,
@@ -592,12 +613,18 @@ function SaleForm({
                 </button>
               </section>
 
-              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="mb-3 flex items-center gap-2">
-                  <CircleDollarSign size={18} className="text-violet-700" />
-                  <h2 className="font-bold text-slate-900">
-                    Estado del cobro
-                  </h2>
+              {/* Estado del cobro */}
+              <section className={cardClass}>
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+                    <CircleDollarSign size={18} />
+                  </div>
+                  <div>
+                    <h2 className={headingClass}>Estado del cobro</h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Seguimiento del dinero de la venta
+                    </p>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -606,8 +633,8 @@ function SaleForm({
                     onClick={() => setEstado('pendiente')}
                     className={`flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition ${
                       estado === 'pendiente'
-                        ? 'border-amber-300 bg-amber-50 text-amber-800 shadow-sm'
-                        : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
+                        ? 'border-amber-400/30 bg-amber-500/10 text-amber-300'
+                        : 'border-white/[0.08] bg-[#171923] text-slate-400 hover:border-white/[0.14] hover:text-slate-200'
                     }`}
                   >
                     <Clock3 size={16} />
@@ -619,8 +646,8 @@ function SaleForm({
                     onClick={() => setEstado('liberado')}
                     className={`flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition ${
                       estado === 'liberado'
-                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 shadow-sm'
-                        : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
+                        ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+                        : 'border-white/[0.08] bg-[#171923] text-slate-400 hover:border-white/[0.14] hover:text-slate-200'
                     }`}
                   >
                     <Check size={16} />
@@ -651,12 +678,18 @@ function SaleForm({
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="mb-3 flex items-center gap-2">
-                  <CalendarDays size={18} className="text-violet-700" />
-                  <h2 className="font-bold text-slate-900">
-                    Notas del pedido
-                  </h2>
+              {/* Notas */}
+              <section className={cardClass}>
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+                    <CalendarDays size={18} />
+                  </div>
+                  <div>
+                    <h2 className={headingClass}>Notas del pedido</h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Información adicional
+                    </p>
+                  </div>
                 </div>
 
                 <Campo
@@ -669,26 +702,29 @@ function SaleForm({
                 />
               </section>
 
-              <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <div className="border-b border-slate-100 px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <Wallet size={18} className="text-violet-700" />
-                    <h2 className="font-bold text-slate-900">
-                      Resumen financiero
-                    </h2>
+              {/* Resumen financiero */}
+              <section className="overflow-hidden rounded-2xl border border-violet-400/15 bg-[#202432] shadow-sm">
+                <div className="border-b border-white/[0.07] bg-gradient-to-r from-violet-500/[0.08] to-transparent px-4 py-4 sm:px-5">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
+                      <Wallet size={18} />
+                    </div>
+                    <div>
+                      <h2 className={headingClass}>Resumen financiero</h2>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        Desglose estimado de esta operación
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Desglose estimado de esta operación.
-                  </p>
                 </div>
 
-                <div className="space-y-3 p-4 text-sm">
+                <div className="space-y-3 p-4 text-sm sm:p-5">
                   {calculo ? (
                     <>
                       <Linea
                         etiqueta="Ingreso por productos"
                         valor={formatMXN(calculo.ingreso)}
-                        clase="font-medium text-slate-700"
+                        clase="font-medium text-slate-200"
                       />
                       <Linea
                         etiqueta="Comisiones y cargos"
@@ -703,37 +739,37 @@ function SaleForm({
                         valor={`−${formatMXN(impuestosN ?? 0)}`}
                       />
 
-                      <div className="border-t border-slate-100 pt-3">
+                      <div className="border-t border-white/[0.08] pt-3">
                         <Linea
                           etiqueta="Neto a depositar"
                           valor={formatMXN(calculo.neto)}
-                          clase="text-base font-bold text-slate-900"
+                          clase="text-base font-bold text-[#E9ECF4]"
                         />
                       </div>
 
                       {calculo.costo !== null &&
                       calculo.utilidad !== null ? (
                         <>
-                          <div className="border-t border-slate-100 pt-3">
+                          <div className="border-t border-white/[0.08] pt-3">
                             <Linea
                               etiqueta="Costo de los productos"
                               valor={`−${formatMXN(calculo.costo)}`}
                             />
                           </div>
 
-                          <div className="rounded-xl bg-slate-50 p-3">
+                          <div className="rounded-xl border border-white/[0.06] bg-[#171923] p-4">
                             <Linea
                               etiqueta="Utilidad estimada"
                               valor={formatMXN(calculo.utilidad)}
                               clase={`text-base font-bold ${colorUtilidad}`}
                             />
 
-                            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-200 pt-3">
+                            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-3">
                               <div>
                                 <p className="text-xs text-slate-500">
                                   Margen sobre ingreso
                                 </p>
-                                <p className="mt-1 font-bold text-slate-800">
+                                <p className="mt-1 font-bold text-[#E9ECF4]">
                                   {calculo.margenPct === null
                                     ? '—'
                                     : `${calculo.margenPct}%`}
@@ -752,7 +788,7 @@ function SaleForm({
                           </div>
                         </>
                       ) : (
-                        <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
+                        <div className="flex items-start gap-2 rounded-xl border border-amber-400/20 bg-amber-500/[0.07] p-3 text-xs leading-relaxed text-amber-300">
                           <AlertCircle
                             size={16}
                             className="mt-0.5 shrink-0"
@@ -778,24 +814,26 @@ function SaleForm({
           )}
         </div>
 
+        {/* Error */}
         {error && (
           <div
             role="alert"
-            className="mt-5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm font-medium text-rose-700"
+            className="mt-5 flex items-start gap-2 rounded-xl border border-rose-400/20 bg-rose-500/[0.08] px-3.5 py-3 text-sm font-medium text-rose-300"
           >
             <AlertCircle size={17} className="mt-0.5 shrink-0" />
             {error}
           </div>
         )}
 
+        {/* Eliminar venta */}
         {venta && (
-          <div className="mt-6 border-t border-slate-200 pt-5">
+          <div className="mt-6 border-t border-white/[0.08] pt-5">
             {confirmando ? (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
-                <p className="text-sm font-semibold text-rose-800">
+              <div className="rounded-xl border border-rose-400/20 bg-rose-500/[0.07] p-4">
+                <p className="text-sm font-semibold text-rose-300">
                   ¿Eliminar esta venta?
                 </p>
-                <p className="mt-1 text-xs text-rose-700">
+                <p className="mt-1 text-xs text-rose-300/70">
                   Esta acción eliminará el registro de la venta.
                 </p>
 
@@ -803,7 +841,7 @@ function SaleForm({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-10 flex-1 rounded-xl border-rose-200 bg-white"
+                    className="h-10 flex-1 rounded-xl border-white/[0.1] bg-[#202432] text-slate-300 hover:bg-white/[0.05]"
                     disabled={eliminando}
                     onClick={() => setConfirmando(false)}
                   >
@@ -828,7 +866,7 @@ function SaleForm({
               <Button
                 type="button"
                 variant="ghost"
-                className="h-11 w-full rounded-xl text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="h-11 w-full rounded-xl text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
                 onClick={() => setConfirmando(true)}
               >
                 <Trash2 className="mr-2 size-4" />
@@ -839,13 +877,14 @@ function SaleForm({
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_25px_rgba(15,23,42,0.05)] backdrop-blur-xl">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+      {/* Barra inferior fija */}
+      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-white/[0.08] bg-[#202432]/95 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[11px] font-medium text-slate-500">
               Neto a depositar
             </p>
-            <p className="truncate text-lg font-bold tabular-nums text-slate-900">
+            <p className="truncate text-lg font-bold tabular-nums text-[#E9ECF4]">
               {calculo ? formatMXN(calculo.neto) : '—'}
             </p>
           </div>
@@ -853,7 +892,7 @@ function SaleForm({
           <Button
             onClick={() => void guardar()}
             disabled={guardando || lineas.length === 0}
-            className="h-11 shrink-0 rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] px-6 font-semibold shadow-md shadow-indigo-950/10"
+            className="h-11 shrink-0 rounded-xl bg-gradient-to-r from-[#172554] via-[#202f69] to-[#6336a9] px-6 font-semibold text-white shadow-lg shadow-violet-950/20 hover:brightness-110"
           >
             {guardando ? (
               <Loader2 className="mr-2 size-4 animate-spin" />
@@ -865,6 +904,7 @@ function SaleForm({
         </div>
       </div>
 
+      {/* Formulario de línea */}
       <Drawer open={lineaAbierta} onOpenChange={setLineaAbierta}>
         <DrawerContent>
           <LineaVentaForm
@@ -920,12 +960,12 @@ export function SaleFormPage() {
 
   if (datos === undefined) {
     return (
-      <div className="min-h-screen bg-slate-50/70 p-4">
-        <div className="mx-auto max-w-2xl space-y-4">
-          <div className="h-8 w-32 animate-pulse rounded-lg bg-slate-200" />
-          <div className="h-20 animate-pulse rounded-2xl bg-slate-200" />
-          <div className="h-48 animate-pulse rounded-2xl bg-slate-200" />
-          <div className="h-32 animate-pulse rounded-2xl bg-slate-200" />
+      <div className="min-h-screen bg-[#171923] p-4 text-[#E9ECF4] sm:p-6">
+        <div className="mx-auto max-w-3xl space-y-4">
+          <div className="h-8 w-32 animate-pulse rounded-lg bg-white/[0.06]" />
+          <div className="h-24 animate-pulse rounded-2xl bg-[#202432]" />
+          <div className="h-48 animate-pulse rounded-2xl bg-[#202432]" />
+          <div className="h-32 animate-pulse rounded-2xl bg-[#202432]" />
         </div>
       </div>
     )

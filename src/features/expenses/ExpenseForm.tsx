@@ -12,10 +12,9 @@ import {
 
 import { Button } from '@/components/ui/button'
 import {
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-} from '@/components/ui/drawer'
+  DialogDescription,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { Campo } from '@/components/Campo'
 import type {
@@ -37,7 +36,7 @@ interface Props {
 }
 
 const selectClass =
-  'h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 shadow-sm outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100'
+  'h-11 w-full rounded-xl border border-white/[0.10] bg-[#171923] px-3 text-sm text-[#E9ECF4] shadow-sm outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20'
 
 export function ExpenseForm({
   gasto,
@@ -124,253 +123,264 @@ export function ExpenseForm({
   }
 
   return (
-    <div className="max-h-[85dvh] overflow-y-auto bg-slate-50/70">
+    <div className="bg-[#202432] text-[#E9ECF4]">
       {/* Encabezado */}
-      <DrawerHeader className="border-b border-slate-200 bg-white px-5 pb-5 pt-5 text-left">
+      <div className="border-b border-white/[0.08] px-5 pb-5 pt-5 sm:px-7">
         <div className="mb-3 flex items-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+          <div className="flex size-11 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
             <ReceiptText className="size-5" />
           </div>
 
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-600">
+            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-400">
               VENDORA
-            </p>
-            <p className="text-xs text-slate-400">
-              Control de gastos
             </p>
           </div>
         </div>
 
-        <DrawerTitle className="text-xl font-bold tracking-tight text-slate-900">
+        <DialogTitle className="text-xl font-bold tracking-tight text-[#E9ECF4]">
           {gasto ? 'Editar gasto' : 'Nuevo gasto'}
-        </DrawerTitle>
+        </DialogTitle>
 
-        <DrawerDescription className="mt-1 text-sm leading-relaxed text-slate-500">
+        <DialogDescription className="mt-1 text-sm leading-relaxed text-slate-400">
           Registra los gastos operativos de tu negocio y mantén tus
           finanzas organizadas.
-        </DrawerDescription>
-      </DrawerHeader>
+        </DialogDescription>
+      </div>
 
-      <div className="space-y-5 px-5 pb-8 pt-5">
-        {/* Información del gasto */}
-        <section className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Wallet className="size-4 text-violet-600" />
-            <h3 className="text-sm font-bold text-slate-900">
-              Información del gasto
-            </h3>
+      <div className="space-y-5 px-5 pb-6 pt-5 sm:px-7">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {/* Columna izquierda */}
+          <div className="space-y-5">
+            {/* Información del gasto */}
+            <section className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Wallet className="size-4 text-violet-400" />
+                <h3 className="text-sm font-bold text-[#E9ECF4]">
+                  Información del gasto
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <Campo
+                  id="fecha"
+                  label="Fecha"
+                  type="date"
+                  value={fecha}
+                  onChange={setFecha}
+                  maxLength={10}
+                />
+
+                <Campo
+                  id="monto"
+                  label="Monto (MXN)"
+                  value={monto}
+                  onChange={setMonto}
+                  maxLength={13}
+                  inputMode="decimal"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label
+                  htmlFor="concepto"
+                  className="text-sm font-semibold text-slate-300"
+                >
+                  Concepto (opcional)
+                </Label>
+
+                <Campo
+                  id="concepto"
+                  label=""
+                  value={concepto}
+                  onChange={setConcepto}
+                  maxLength={120}
+                />
+              </div>
+            </section>
+
+            {/* Clasificación */}
+            <section className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Tag className="size-4 text-violet-400" />
+                <h3 className="text-sm font-bold text-[#E9ECF4]">
+                  Clasificación
+                </h3>
+              </div>
+
+              <div className="space-y-2">
+                <Label
+                  htmlFor="categoria"
+                  className="text-sm font-semibold text-slate-300"
+                >
+                  Categoría
+                </Label>
+
+                <select
+                  id="categoria"
+                  value={categoriaId}
+                  onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+                    setCategoriaId(e.target.value)
+                  }
+                  className={selectClass}
+                >
+                  <option value="">Sin categoría</option>
+
+                  {opciones.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nombre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-2">
+                <Label
+                  htmlFor="metodo"
+                  className="text-sm font-semibold text-slate-300"
+                >
+                  Método de pago
+                </Label>
+
+                <div className="relative">
+                  <CreditCard className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+
+                  <select
+                    id="metodo"
+                    value={metodo}
+                    onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+                      setMetodo(
+                        e.target.value as LocalExpense['metodo_pago'],
+                      )
+                    }
+                    className={`${selectClass} pl-10`}
+                  >
+                    {METODOS_PAGO.map((m) => (
+                      <option key={m.valor} value={m.valor}>
+                        {m.etiqueta}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </section>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Campo
-              id="fecha"
-              label="Fecha"
-              type="date"
-              value={fecha}
-              onChange={setFecha}
-              maxLength={10}
-            />
-
-            <Campo
-              id="monto"
-              label="Monto (MXN)"
-              value={monto}
-              onChange={setMonto}
-              maxLength={13}
-              inputMode="decimal"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label
-              htmlFor="concepto"
-              className="text-sm font-semibold text-slate-700"
-            >
-              Concepto (opcional)
-            </Label>
-
-            <Campo
-              id="concepto"
-              label=""
-              value={concepto}
-              onChange={setConcepto}
-              maxLength={120}
-            />
-          </div>
-        </section>
-
-        {/* Clasificación */}
-        <section className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Tag className="size-4 text-violet-600" />
-            <h3 className="text-sm font-bold text-slate-900">
-              Clasificación
-            </h3>
-          </div>
-
-          <div className="space-y-2">
-            <Label
-              htmlFor="categoria"
-              className="text-sm font-semibold text-slate-700"
-            >
-              Categoría
-            </Label>
-
-            <select
-              id="categoria"
-              value={categoriaId}
-              onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                setCategoriaId(e.target.value)
-              }
-              className={selectClass}
-            >
-              <option value="">Sin categoría</option>
-
-              {opciones.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nombre}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-2">
-            <Label
-              htmlFor="metodo"
-              className="text-sm font-semibold text-slate-700"
-            >
-              Método de pago
-            </Label>
-
-            <div className="relative">
-              <CreditCard className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-
-              <select
-                id="metodo"
-                value={metodo}
-                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                  setMetodo(
-                    e.target.value as LocalExpense['metodo_pago'],
-                  )
-                }
-                className={`${selectClass} pl-10`}
+          {/* Columna derecha */}
+          <div className="space-y-5">
+            {/* Notas */}
+            <section className="space-y-2">
+              <Label
+                htmlFor="notas"
+                className="text-sm font-semibold text-slate-300"
               >
-                {METODOS_PAGO.map((m) => (
-                  <option key={m.valor} value={m.valor}>
-                    {m.etiqueta}
-                  </option>
-                ))}
-              </select>
+                Notas adicionales (opcional)
+              </Label>
+
+              <Campo
+                id="notas"
+                label=""
+                value={notas}
+                onChange={setNotas}
+                maxLength={1000}
+              />
+            </section>
+
+            {/* Información */}
+            <div className="flex items-start gap-2 rounded-xl border border-white/[0.08] bg-[#171923] p-3">
+              <Info className="mt-0.5 size-4 shrink-0 text-violet-400" />
+              <p className="text-xs leading-relaxed text-slate-400">
+                Los gastos operativos se registran aquí. Las compras de
+                mercancía para reventa deben registrarse en la sección
+                Compras para mantener separado el costo del inventario.
+              </p>
             </div>
           </div>
-        </section>
-
-        {/* Notas */}
-        <section className="space-y-2">
-          <Label
-            htmlFor="notas"
-            className="text-sm font-semibold text-slate-700"
-          >
-            Notas adicionales (opcional)
-          </Label>
-
-          <Campo
-            id="notas"
-            label=""
-            value={notas}
-            onChange={setNotas}
-            maxLength={1000}
-          />
-        </section>
-
-        {/* Información */}
-        <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-3">
-          <Info className="mt-0.5 size-4 shrink-0 text-slate-400" />
-          <p className="text-xs leading-relaxed text-slate-500">
-            Los gastos operativos se registran aquí. Las compras de
-            mercancía para reventa deben registrarse en la sección
-            Compras para mantener separado el costo del inventario.
-          </p>
         </div>
 
         {/* Error */}
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
           >
             {error}
           </p>
         )}
 
         {/* Acciones */}
-        <div className="space-y-3 border-t border-slate-200 pt-5">
-          <Button
-            type="button"
-            onClick={() => void guardar()}
-            disabled={guardando || eliminando}
-            className="h-12 w-full rounded-xl bg-[#172554] text-sm font-semibold text-white shadow-md shadow-indigo-950/10 transition hover:bg-[#263b78]"
-          >
-            {guardando ? (
-              <>
-                <Loader2 className="mr-2 size-4 animate-spin" />
-                Guardando...
-              </>
-            ) : (
-              gasto ? 'Guardar cambios' : 'Registrar gasto'
-            )}
-          </Button>
+        <div className="space-y-3 border-t border-white/[0.08] pt-5">
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {gasto ? (
+              confirmando ? (
+                <div className="flex flex-1 flex-col gap-2 rounded-xl border border-rose-400/20 bg-rose-500/[0.08] p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-sm font-semibold text-rose-300">
+                      ¿Eliminar este gasto?
+                    </p>
+                    <p className="text-xs text-slate-400">
+                      Esta acción eliminará el registro de tus gastos.
+                    </p>
+                  </div>
 
-          {gasto &&
-            (confirmando ? (
-              <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-                <p className="text-sm font-semibold text-rose-800">
-                  ¿Eliminar este gasto?
-                </p>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-9 flex-1 border-white/[0.12] bg-white/[0.03] text-slate-300 hover:bg-white/[0.08] hover:text-white sm:flex-none"
+                      disabled={eliminando}
+                      onClick={() => setConfirmando(false)}
+                    >
+                      Cancelar
+                    </Button>
 
-                <p className="text-xs text-rose-700">
-                  Esta acción eliminará el registro de tus gastos.
-                </p>
-
-                <div className="flex gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-10 flex-1 rounded-xl border-slate-200 bg-white"
-                    disabled={eliminando}
-                    onClick={() => setConfirmando(false)}
-                  >
-                    Cancelar
-                  </Button>
-
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    className="h-10 flex-1 rounded-xl"
-                    disabled={eliminando}
-                    onClick={() => void eliminar()}
-                  >
-                    {eliminando ? (
-                      <Loader2 className="size-4 animate-spin" />
-                    ) : (
-                      'Sí, eliminar'
-                    )}
-                  </Button>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      className="h-9 flex-1 sm:flex-none"
+                      disabled={eliminando}
+                      onClick={() => void eliminar()}
+                    >
+                      {eliminando ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        'Sí, eliminar'
+                      )}
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="h-11 text-sm font-semibold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
+                  disabled={guardando}
+                  onClick={() => setConfirmando(true)}
+                >
+                  <Trash2 className="mr-2 size-4" />
+                  Eliminar gasto
+                </Button>
+              )
             ) : (
-              <Button
-                type="button"
-                variant="ghost"
-                className="h-11 w-full rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700"
-                disabled={guardando}
-                onClick={() => setConfirmando(true)}
-              >
-                <Trash2 className="mr-2 size-4" />
-                Eliminar gasto
-              </Button>
-            ))}
+              <div />
+            )}
+
+            <Button
+              type="button"
+              onClick={() => void guardar()}
+              disabled={guardando || eliminando}
+              className="h-11 w-full rounded-xl bg-violet-600 px-6 text-sm font-semibold text-white shadow-md shadow-black/20 transition hover:bg-violet-500 sm:w-auto sm:min-w-48"
+            >
+              {guardando ? (
+                <>
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                  Guardando...
+                </>
+              ) : (
+                gasto ? 'Guardar cambios' : 'Registrar gasto'
+              )}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

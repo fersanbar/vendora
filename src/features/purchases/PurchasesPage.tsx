@@ -2,14 +2,14 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
-  ArrowRight,
   CalendarDays,
+  ClipboardList,
   Package,
   Plus,
-  ReceiptText,
   ShoppingBasket,
   Store,
   Wallet,
+  Pencil,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -17,8 +17,50 @@ import { formatMXN, sumar, totalLinea } from '@/lib/money'
 import { formatearFecha, hoyLocal } from '@/lib/dates'
 import { SyncStatus } from '@/features/sync/SyncStatus'
 import { useSync } from '@/features/sync/useSync'
-import { InventarioTabs } from './InventarioTabs'
-import { etiquetaMetodo } from './metodos'
+
+function Tarjeta({
+  etiqueta,
+  valor,
+  nota,
+  icono: Icono,
+  color = 'violet',
+}: {
+  etiqueta: string
+  valor: string
+  nota: string
+  icono: typeof Wallet
+  color?: 'violet' | 'blue' | 'emerald' | 'amber'
+}) {
+  const colores = {
+    violet: 'bg-violet-500/10 text-violet-400 group-hover:bg-violet-500/20',
+    blue: 'bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20',
+    emerald:
+      'bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20',
+    amber: 'bg-amber-500/10 text-amber-400 group-hover:bg-amber-500/20',
+  }
+
+  return (
+    <div className="group min-w-0 rounded-2xl border border-white/[0.08] bg-[#202432] p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/30 sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium text-slate-400 sm:text-sm">
+          {etiqueta}
+        </p>
+
+        <div
+          className={`flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors ${colores[color]}`}
+        >
+          <Icono className="size-[18px]" />
+        </div>
+      </div>
+
+      <p className="mt-4 break-words text-xl font-bold tracking-tight text-[#E9ECF4] sm:text-2xl">
+        {valor}
+      </p>
+
+      <p className="mt-1 text-xs text-slate-500">{nota}</p>
+    </div>
+  )
+}
 
 export function PurchasesPage() {
   const { db } = useSync()
@@ -76,163 +118,131 @@ export function PurchasesPage() {
 
   const totalMes = sumar(comprasMes.map((f) => f.total))
   const piezasMes = comprasMes.reduce((acc, f) => acc + f.piezas, 0)
-
-  const totalHistorico = sumar((filas ?? []).map((f) => f.total))
+  const proveedoresMes = new Set(
+    comprasMes.map((f) => f.proveedor).filter(Boolean),
+  ).size
 
   return (
-    <div className="min-h-full bg-slate-50/70 px-4 pb-28 pt-5">
-      {/* Encabezado */}
-      <header className="flex items-center justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-sm">
-              <ShoppingBasket className="size-5" />
+    <div className="min-h-full bg-[#171923] px-4 pb-28 pt-5 text-[#E9ECF4] sm:px-6 sm:pb-10 sm:pt-7 lg:px-8">
+      <div className="mx-auto max-w-[1600px]">
+        {/* Encabezado */}
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Compras
+            </h1>
+
+            <p className="mt-1 text-sm text-slate-400">
+              Controla tus adquisiciones y costos de compra.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-white/[0.08] bg-[#202432] p-2">
+            <SyncStatus />
+          </div>
+        </header>
+
+        {/* Indicadores principales */}
+        <section className="mt-8">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <Tarjeta
+              etiqueta="Total comprado"
+              valor={filas === undefined ? '—' : formatMXN(totalMes)}
+              nota="Inversión del mes"
+              icono={Wallet}
+              color="violet"
+            />
+
+            <Tarjeta
+              etiqueta="Unidades compradas"
+              valor={
+                filas === undefined ? '—' : piezasMes.toLocaleString('es-MX')
+              }
+              nota="Piezas adquiridas este mes"
+              icono={Package}
+              color="blue"
+            />
+
+            <Tarjeta
+              etiqueta="Órdenes de compra"
+              valor={
+                filas === undefined
+                  ? '—'
+                  : comprasMes.length.toLocaleString('es-MX')
+              }
+              nota="Compras registradas este mes"
+              icono={ClipboardList}
+              color="emerald"
+            />
+
+            <Tarjeta
+              etiqueta="Proveedores"
+              valor={
+                filas === undefined
+                  ? '—'
+                  : proveedoresMes.toLocaleString('es-MX')
+              }
+              nota="Proveedores utilizados este mes"
+              icono={Store}
+              color="amber"
+            />
+          </div>
+        </section>
+
+        {/* Historial */}
+        <section className="mt-9">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold text-white">
+                Historial de compras
+              </h2>
             </div>
 
-            <span className="text-xs font-bold tracking-[0.18em] text-slate-400">
-              VENDORA
-            </span>
+            {filas && filas.length > 0 && (
+              <span className="rounded-full border border-white/[0.08] bg-[#202432] px-3 py-1.5 text-xs font-semibold tabular-nums text-slate-400">
+                {filas.length}{' '}
+                {filas.length === 1 ? 'registro' : 'registros'}
+              </span>
+            )}
           </div>
 
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-            Inventario
-          </h1>
-
-          <p className="mt-0.5 text-sm text-slate-500">
-            Controla tus compras y costos de adquisición.
-          </p>
-        </div>
-
-        <SyncStatus />
-      </header>
-
-      {/* Navegación */}
-      <div className="mt-5">
-        <InventarioTabs />
-      </div>
-
-      {/* Resumen mensual */}
-      <section className="mt-5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] p-5 text-white shadow-lg shadow-violet-950/10">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-white/10">
-              <Wallet className="size-4 text-white/80" />
-            </div>
-
-            <span className="text-sm font-medium text-white/75">
-              Comprado este mes
-            </span>
-          </div>
-
-          <CalendarDays className="size-5 text-white/50" />
-        </div>
-
-        <p className="mt-3 text-3xl font-bold tracking-tight tabular-nums">
-          {filas === undefined ? '—' : formatMXN(totalMes)}
-        </p>
-
-        <div className="mt-4 flex items-center gap-4 border-t border-white/15 pt-3">
-          <div>
-            <p className="text-[11px] text-white/55">Compras</p>
-            <p className="mt-0.5 text-sm font-semibold tabular-nums">
-              {filas === undefined ? '—' : comprasMes.length}
-            </p>
-          </div>
-
-          <div className="h-7 w-px bg-white/15" />
-
-          <div>
-            <p className="text-[11px] text-white/55">Piezas adquiridas</p>
-            <p className="mt-0.5 text-sm font-semibold tabular-nums">
-              {filas === undefined ? '—' : piezasMes}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Resumen histórico */}
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm shadow-slate-200/30">
-          <div className="flex items-center gap-2">
-            <ReceiptText className="size-4 text-violet-500" />
-            <span className="text-xs font-medium text-slate-500">
-              Compras registradas
-            </span>
-          </div>
-
-          <p className="mt-2 text-xl font-bold tabular-nums text-slate-900">
-            {filas === undefined ? '—' : filas.length}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-400">
-            Historial completo
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm shadow-slate-200/30">
-          <div className="flex items-center gap-2">
-            <Wallet className="size-4 text-emerald-600" />
-            <span className="text-xs font-medium text-slate-500">
-              Total histórico
-            </span>
-          </div>
-
-          <p className="mt-2 truncate text-xl font-bold tabular-nums text-slate-900">
-            {filas === undefined ? '—' : formatMXN(totalHistorico)}
-          </p>
-          <p className="mt-0.5 text-[11px] text-slate-400">
-            Importe de compras
-          </p>
-        </div>
-      </div>
-
-      {/* Historial */}
-      <section className="mt-6">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              Historial de compras
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Consulta y edita tus adquisiciones.
-            </p>
-          </div>
-
-          {filas && filas.length > 0 && (
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-500">
-              {filas.length}
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-2.5">
           {/* Skeleton */}
-          {filas === undefined &&
-            [0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className="h-[100px] animate-pulse rounded-2xl border border-slate-100 bg-white"
-              />
-            ))}
+          {filas === undefined && (
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202432] shadow-sm">
+              <div className="border-b border-white/[0.07] p-4">
+                <div className="h-5 w-48 animate-pulse rounded-lg bg-white/[0.06]" />
+              </div>
+
+              <div className="space-y-4 p-4">
+                {[0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="h-12 animate-pulse rounded-xl bg-white/[0.05]"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Estado vacío */}
           {filas && filas.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
-              <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-500">
+            <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#202432] px-6 py-10 text-center shadow-sm sm:py-12">
+              <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
                 <ShoppingBasket className="size-7" />
               </div>
 
-              <h3 className="mt-4 font-bold text-slate-900">
+              <h3 className="mt-4 font-semibold text-white">
                 Todavía no tienes compras
               </h3>
 
-              <p className="mx-auto mt-1 max-w-[250px] text-sm leading-relaxed text-slate-500">
+              <p className="mx-auto mt-1 max-w-[300px] text-sm leading-relaxed text-slate-400">
                 Registra tus adquisiciones para actualizar el inventario y
                 conocer el costo real de tus productos.
               </p>
 
               <Button
-                className="mt-5 h-11 rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] px-5 font-semibold text-white"
-                onClick={() => navigate('/inventario/compras/nueva')}
+                className="mt-5 h-11 rounded-xl bg-gradient-to-r from-[#172554] to-[#6336a9] px-5 font-semibold text-white shadow-sm transition-all hover:brightness-110"
+                onClick={() => navigate('/compras/nueva')}
               >
                 <Plus className="mr-2 size-4" />
                 Registrar primera compra
@@ -240,63 +250,127 @@ export function PurchasesPage() {
             </div>
           )}
 
-          {/* Registros */}
-          {filas?.map((f) => (
-            <Link
-              key={f.compra.id}
-              to={`/inventario/compras/${f.compra.id}`}
-              className="group block rounded-2xl border border-slate-100 bg-white p-4 shadow-sm shadow-slate-200/30 transition duration-200 hover:-translate-y-0.5 hover:border-violet-100 hover:shadow-md hover:shadow-violet-900/5"
-            >
-              <div className="flex items-center gap-3">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-500 transition group-hover:bg-violet-50 group-hover:text-violet-600">
-                  <ShoppingBasket className="size-5" />
-                </div>
+          {/* Tabla de compras */}
+          {filas && filas.length > 0 && (
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202432] shadow-sm">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[850px] text-left">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] bg-white/[0.02]">
+                      <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Orden de compra
+                      </th>
+                      <th className="px-4 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Fecha
+                      </th>
+                      <th className="px-4 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Proveedor
+                      </th>
+                      <th className="px-4 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Cantidad
+                      </th>
+                      <th className="px-4 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Unidades recibidas
+                      </th>
+                      <th className="px-5 py-4 text-center text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        Acciones
+                      </th>
+                    </tr>
+                  </thead>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="truncate text-sm font-bold text-slate-900">
-                      {f.proveedor ?? 'Sin proveedor'}
-                    </p>
+                  <tbody>
+                    {filas.map((f) => (
+                      <tr
+                        key={f.compra.id}
+                        className="border-b border-white/[0.05] transition-colors last:border-0 hover:bg-white/[0.025]"
+                      >
+                        <td className="px-5 py-4">
+                          <Link
+                            to={`/compras/${f.compra.id}`}
+                            className="group inline-flex items-center gap-3"
+                          >
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 transition-colors group-hover:bg-violet-500/20">
+                              <ShoppingBasket className="size-[18px]" />
+                            </div>
 
-                    <p className="shrink-0 text-sm font-bold tabular-nums text-slate-900">
-                      {formatMXN(f.total)}
-                    </p>
-                  </div>
+                            <div>
+                              <p className="text-sm font-semibold text-[#E9ECF4] transition-colors group-hover:text-violet-300">
+                                OC-{f.compra.id.slice(0, 8).toUpperCase()}
+                              </p>
+                              <p className="mt-0.5 text-[11px] text-slate-500">
+                                Ver detalle
+                              </p>
+                            </div>
+                          </Link>
+                        </td>
 
-                  <div className="mt-1 flex items-center gap-1.5">
-                    <CalendarDays className="size-3.5 shrink-0 text-slate-400" />
-                    <span className="text-xs text-slate-500">
-                      {formatearFecha(f.compra.fecha)}
-                    </span>
-                  </div>
+                        <td className="px-4 py-4">
+                          <div className="flex items-center gap-2 text-sm text-slate-300">
+                            <CalendarDays className="size-4 shrink-0 text-slate-500" />
+                            {formatearFecha(f.compra.fecha)}
+                          </div>
+                        </td>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="flex items-center gap-1.5 text-xs text-slate-500">
-                        <Package className="size-3.5 text-slate-400" />
-                        {f.piezas} {f.piezas === 1 ? 'pieza' : 'piezas'}
-                      </span>
+                        <td className="px-4 py-4">
+                          <div className="flex items-center gap-2">
+                            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-slate-400">
+                              <Store className="size-4" />
+                            </div>
 
-                      <span className="flex items-center gap-1.5 text-xs text-slate-500">
-                        <Store className="size-3.5 text-slate-400" />
-                        {etiquetaMetodo(f.compra.metodo_pago)}
-                      </span>
-                    </div>
+                            <span className="max-w-[180px] truncate text-sm font-medium text-[#E9ECF4]">
+                              {f.proveedor ?? 'Sin proveedor'}
+                            </span>
+                          </div>
+                        </td>
 
-                    <ArrowRight className="size-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-violet-500" />
-                  </div>
-                </div>
+                        <td className="px-4 py-4">
+                          <span className="text-sm font-semibold tabular-nums text-[#E9ECF4]">
+                            {f.piezas.toLocaleString('es-MX')}
+                          </span>
+                        </td>
+
+                        <td className="px-4 py-4">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/15 bg-emerald-500/[0.08] px-2.5 py-1.5 text-xs font-semibold tabular-nums text-emerald-300">
+                            <Package className="size-3.5" />
+                            {f.piezas.toLocaleString('es-MX')}
+                          </span>
+                        </td>
+
+                        <td className="px-5 py-4 text-center">
+                          <Link
+                            to={`/compras/${f.compra.id}`}
+                            aria-label={`Editar compra ${f.compra.id.slice(0, 8)}`}
+                            title="Editar compra"
+                            className="inline-flex size-9 items-center justify-center rounded-xl border border-white/[0.08] bg-[#171923] text-slate-400 transition-all duration-200 hover:border-violet-400/30 hover:bg-violet-500/10 hover:text-violet-300"
+                          >
+                            <Pencil className="size-4" />
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] bg-white/[0.01] px-5 py-4">
+                <p className="text-xs font-medium text-slate-500">
+                  Total histórico de compras
+                </p>
+
+                <p className="text-base font-bold tabular-nums text-white">
+                  {formatMXN(sumar(filas.map((f) => f.total)))}
+                </p>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
 
       {/* Botón flotante */}
       {filas && filas.length > 0 && (
         <Button
-          onClick={() => navigate('/inventario/compras/nueva')}
-          className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-20 size-14 rounded-2xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] text-white shadow-lg shadow-violet-950/20 transition hover:scale-105 hover:brightness-110"
+          onClick={() => navigate('/compras/nueva')}
+          className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-20 size-14 rounded-2xl bg-gradient-to-br from-[#172554] via-[#202f69] to-[#6336a9] text-white shadow-lg shadow-violet-950/30 transition-all duration-200 hover:scale-105 hover:brightness-110 md:bottom-6 md:right-6"
           aria-label="Registrar compra"
         >
           <Plus className="size-6" />

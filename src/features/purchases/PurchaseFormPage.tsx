@@ -199,8 +199,8 @@ function PurchaseForm({
   }
 
   return (
-    <div className="min-h-full w-full bg-[#171923] px-4 pb-44 pt-5 sm:px-6 sm:pt-7 lg:px-8">
-      <div className="w-full min-w-0">
+    <div className="flex min-h-full w-full flex-col bg-[#171923] px-4 pt-5 sm:px-6 sm:pt-7 lg:px-8">
+      <div className="w-full min-w-0 flex-1">
         {/* Encabezado */}
         <header className="w-full">
           <Link
@@ -558,7 +558,7 @@ function PurchaseForm({
       </div>
 
       {/* Barra inferior fija */}
-      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 border-t border-white/[0.08] bg-[#171923]/95 px-4 py-3 backdrop-blur-xl sm:px-6">
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-6 border-t border-white/[0.08] bg-[#171923] px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.22)] sm:-mx-6 sm:px-6 md:bottom-0 lg:-mx-8 lg:px-8">
         <div className="flex w-full items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500">

@@ -10,11 +10,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-} from "@/components/ui/drawer";
+import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from "@/components/ui/input";
 import { Campo } from "@/components/Campo";
 import type {
@@ -184,7 +180,7 @@ export function LineaVentaForm({
 
   return (
     <div className="max-h-[85dvh] overflow-y-auto bg-[#171923]">
-      <DrawerHeader className="border-b border-white/[0.08] bg-[#202432] px-5 pb-5 pt-6 text-left">
+      <DialogHeader className="border-b border-white/[0.08] bg-[#202432] px-5 pb-5 pt-6 text-left">
         <div className="mb-3 flex items-center gap-2.5">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#172554] to-[#6336a9] text-white shadow-lg shadow-violet-950/20">
             <ShoppingBag size={19} />
@@ -194,15 +190,15 @@ export function LineaVentaForm({
           </span>
         </div>
 
-        <DrawerTitle className="text-xl font-bold tracking-tight text-[#E9ECF4]">
+        <DialogTitle className="text-xl font-bold tracking-tight text-[#E9ECF4]">
           {linea ? "Editar producto" : "Agregar producto"}
-        </DrawerTitle>
+        </DialogTitle>
 
-        <DrawerDescription className="mt-1 text-sm leading-relaxed text-slate-400">
+        <DialogDescription className="mt-1 text-sm leading-relaxed text-slate-400">
           Comisión y cargo fijo corresponden a este producto. El envío y los
           impuestos se capturan en el pedido.
-        </DrawerDescription>
-      </DrawerHeader>
+        </DialogDescription>
+      </DialogHeader>
 
       <div className="space-y-5 px-4 pb-7 pt-5 sm:px-5">
         {!producto ? (

@@ -11,6 +11,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useAuth } from "@/features/auth/useAuth";
+import logo from "@/assets/vendora-icon.png";
 
 const items = [
   { to: "/inicio", label: "Inicio", icon: Home, end: true },
@@ -44,9 +45,9 @@ export function AppShell() {
         <div className="flex h-20 items-center border-b border-white/[0.07] px-6">
           <NavLink to="/inicio" className="flex items-center gap-3">
             <img
-              src="/src/assets/vendora-icon.png"
+              src={logo}
               alt="VENDORA"
-              className="size-10 rounded-xl object-contain"
+              className="h-10 w-auto object-contain"
             />
 
             <div>
